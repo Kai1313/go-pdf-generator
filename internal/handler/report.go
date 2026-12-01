@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"pdfgen/internal/middleware"
-	"pdfgen/internal/model"
+	"github.com/Kai1313/go-pdf-generator/internal/middleware"
+	"github.com/Kai1313/go-pdf-generator/internal/model"
 )
 
 // TemplateOpener resolves a compiled or declarative template by name.

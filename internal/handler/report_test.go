@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"pdfgen/internal/middleware"
-	"pdfgen/internal/renderer"
+	"github.com/Kai1313/go-pdf-generator/internal/middleware"
+	"github.com/Kai1313/go-pdf-generator/internal/renderer"
 )
 
 func TestReportsAndTemplatesEndpoints(t *testing.T) {

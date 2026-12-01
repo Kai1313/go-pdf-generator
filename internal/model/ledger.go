@@ -8,7 +8,7 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"pdfgen/internal/pdfkit"
+	"github.com/Kai1313/go-pdf-generator/internal/pdfkit"
 )
 
 // FlexDecimal accepts JSON numbers, numeric strings, empty strings, or null (treated as 0).

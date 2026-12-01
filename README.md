@@ -1,6 +1,10 @@
-# pdfgen — Headless PDF Rendering Microservice
+# go-pdf-generator — Native Go JSON-to-PDF Sidecar
 
-Stateless Go microservice that accepts JSON (optionally gzip-compressed), resolves a compiled or declarative report template, and streams back a rendered PDF binary.
+Stateless Go microservice that accepts gzipped JSON, streams rows natively in Go (`go-pdf/fpdf` + `shopspring/decimal`), and returns a rendered PDF binary — **no headless Chromium, no HTML DOM**.
+
+## Why Native Go Instead of HTML-to-PDF?
+
+Browser-based PDF sidecars (Chromium / Gotenberg / wkhtmltopdf) excel at complex marketing layouts, but building a 50,000-row DOM tree consumes gigabytes of RAM and often times out on legacy apps. `go-pdf-generator` skips HTML and Chromium completely: it decodes JSON rows directly in Go and keeps memory bounded so legacy backends can offload large exports with minimal changes.
 
 ## Environment Variables
 

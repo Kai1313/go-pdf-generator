@@ -1,4 +1,4 @@
-# Calling `pdfgen` From Applications
+# Calling `go-pdf-generator` From Applications
 
 All `/api/v1/*` endpoints require `X-API-Key: <API_KEY>` and `Content-Type: application/json` (`POST` requests). Use `Content-Encoding: gzip` for large payloads (> 1 MB).
 
@@ -158,7 +158,7 @@ const res = await fetch("http://localhost:8484/api/v1/reports", {
   body,
 });
 
-if (!res.ok) throw new Error(`pdfgen ${res.status}: ${await res.text()}`);
+if (!res.ok) throw new Error(`go-pdf-generator ${res.status}: ${await res.text()}`);
 writeFileSync("report.pdf", Buffer.from(await res.arrayBuffer()));
 ```
 
@@ -166,7 +166,7 @@ writeFileSync("report.pdf", Buffer.from(await res.arrayBuffer()));
 
 ## 4. Reverse Proxy Timeouts (Large 50k+ Row Reports)
 
-If your calling app sits behind Nginx or Apache, raise the report route timeout to match `pdfgen`'s `WriteTimeout` (`300s`):
+If your calling app sits behind Nginx or Apache, raise the report route timeout to match `go-pdf-generator`'s `WriteTimeout` (`300s`):
 
 - **Nginx:** `proxy_read_timeout 360s; proxy_buffering off;`
 - **Apache:** `Timeout 360` / `ProxyTimeout 360`

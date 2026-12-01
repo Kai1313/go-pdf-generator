@@ -303,7 +303,7 @@ func mergeMetaJSON(rawMeta json.RawMessage, topFields map[string]json.RawMessage
 }
 
 func spoolArrayToTempFile(dec *json.Decoder, tmpDir string) (*os.File, error) {
-	f, err := os.CreateTemp(tmpDir, "pdfgen-spool-*")
+	f, err := os.CreateTemp(tmpDir, "go-pdf-spool-*")
 	if err != nil {
 		return nil, fmt.Errorf("create spool file: %w", err)
 	}

@@ -10,10 +10,10 @@ import (
 	"syscall"
 	"time"
 
-	"pdfgen/internal/config"
-	"pdfgen/internal/handler"
-	"pdfgen/internal/middleware"
-	"pdfgen/internal/renderer"
+	"github.com/Kai1313/go-pdf-generator/internal/config"
+	"github.com/Kai1313/go-pdf-generator/internal/handler"
+	"github.com/Kai1313/go-pdf-generator/internal/middleware"
+	"github.com/Kai1313/go-pdf-generator/internal/renderer"
 )
 
 func main() {

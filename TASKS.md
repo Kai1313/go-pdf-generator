@@ -31,7 +31,7 @@
 - [x] Verify multi-stage `Dockerfile` build.
 
 ## Phase 6: Headless Multi-Report Starter Architecture
-- [x] Rename Go module and project references from `erp-pdf-service` to `pdfgen`, and add `TEMPLATES_DIR` config (`./templates`).
+- [x] Rename Go module and project references to `github.com/Kai1313/go-pdf-generator`, and add `TEMPLATES_DIR` config (`./templates`).
 - [x] Implement panic-recovery middleware returning `500` JSON with `slog` stack trace logging.
 - [x] Extract shared PDF helpers into `internal/pdfkit` (page setup, wrapping, base64 logo decoding, header/footer, decimal/accounting/date formatting) and refactor `subsidiary_ledger` to reuse them.
 - [x] Extend template registry and HTTP layer for dual modes (`stream` `TemplateJob` and `document` `DocumentJob`), `GET /api/v1/templates`, and `POST /api/v1/reports/{template}` fallback.

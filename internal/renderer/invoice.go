@@ -8,8 +8,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"pdfgen/internal/model"
-	"pdfgen/internal/pdfkit"
+	"github.com/Kai1313/go-pdf-generator/internal/model"
+	"github.com/Kai1313/go-pdf-generator/internal/pdfkit"
 )
 
 // InvoiceParty identifies the issuer or recipient on an invoice document.

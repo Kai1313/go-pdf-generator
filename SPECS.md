@@ -1,7 +1,7 @@
-# SPEC.md — pdfgen (Headless PDF Rendering Microservice)
+# SPEC.md — go-pdf-generator (Native Go PDF Sidecar)
 
 ## 1. Overview
-`pdfgen` is a stateless, high-performance headless PDF rendering microservice built in **Go**. Callers send JSON payloads (optionally Gzip-compressed), select a template by name (in JSON or URL), and receive a streamed PDF binary.
+`go-pdf-generator` is a stateless, high-performance native Go PDF rendering sidecar (no Chromium, no HTML DOM). Callers send JSON payloads (optionally Gzip-compressed), select a template by name (in JSON or URL), and receive a streamed PDF binary.
 
 It serves as a starter engine supporting three template paths:
 1. **Declarative JSON Table Templates** (`TEMPLATES_DIR/*.json`): zero-code tabular reports with column formatting, single-level `group_by` subtotals, and optional `grand_total`.
@@ -20,7 +20,7 @@ It serves as a starter engine supporting three template paths:
    │ POST /api/v1/reports  (or POST /api/v1/reports/{template})
    │ Headers: X-API-Key, Content-Type: application/json, Content-Encoding: gzip (optional)
    ▼
-[pdfgen (Go)]
+[go-pdf-generator (Go)]
    │ 1. RequestLogger & Panic Recovery (500 JSON + slog stack trace)
    │ 2. Authenticate (X-API-Key) & acquire semaphore slot (MAX_CONCURRENT_JOBS)
    │ 3. Decompress gzip (if set) & enforce MAX_BODY_MB limit
@@ -34,7 +34,7 @@ It serves as a starter engine supporting three template paths:
 ---
 
 ## 3. Tech Stack
-* **Language:** Go 1.22+ (module: `pdfgen`)
+* **Language:** Go 1.22+ (module: `github.com/Kai1313/go-pdf-generator`)
 * **HTTP Server:** Go standard library `net/http` (native streaming & gzip)
 * **PDF Engine:** `github.com/go-pdf/fpdf` + shared `internal/pdfkit` helpers
 * **Financial Math:** `github.com/shopspring/decimal` (strict fixed-point arithmetic; no `float64`)

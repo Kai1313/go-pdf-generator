@@ -1,4 +1,4 @@
-module pdfgen
+module github.com/Kai1313/go-pdf-generator
 
 go 1.25.6
 

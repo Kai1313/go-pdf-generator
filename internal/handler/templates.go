@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"pdfgen/internal/renderer"
+	"github.com/Kai1313/go-pdf-generator/internal/renderer"
 )
 
 // Templates handles GET /api/v1/templates and lists all registered templates.

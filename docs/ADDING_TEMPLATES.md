@@ -1,6 +1,6 @@
 # Adding New Report Templates
 
-`pdfgen` supports three ways to add a new report template. Choose the simplest option that fits your layout.
+`go-pdf-generator` supports three ways to add a new report template. Choose the simplest option that fits your layout.
 
 ---
 

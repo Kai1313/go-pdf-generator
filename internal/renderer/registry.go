@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"sort"
 
-	"pdfgen/internal/model"
-	"pdfgen/internal/pdfkit"
+	"github.com/Kai1313/go-pdf-generator/internal/model"
+	"github.com/Kai1313/go-pdf-generator/internal/pdfkit"
 )
 
 // TemplateInfo describes a registered template returned by GET /api/v1/templates.
