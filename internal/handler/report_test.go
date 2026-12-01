@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"path/filepath"
 	"strings"
 	"testing"
 
@@ -16,7 +15,7 @@ import (
 
 func TestReportsAndTemplatesEndpoints(t *testing.T) {
 	sem := middleware.NewSemaphore(1)
-	reg, err := renderer.NewDefaultRegistry(filepath.Join("..", "..", "templates"))
+	reg, err := renderer.NewDefaultRegistry(t.TempDir())
 	if err != nil {
 		t.Fatalf("NewDefaultRegistry failed: %v", err)
 	}
@@ -45,7 +44,7 @@ func TestReportsAndTemplatesEndpoints(t *testing.T) {
 	var tplList struct {
 		Templates []renderer.TemplateInfo `json:"templates"`
 	}
-	if err := json.NewDecoder(rec.Body).Decode(&tplList); err != nil || len(tplList.Templates) < 3 {
+	if err := json.NewDecoder(rec.Body).Decode(&tplList); err != nil || len(tplList.Templates) < 2 {
 		t.Fatalf("unexpected templates response: %+v err=%v", tplList, err)
 	}
 

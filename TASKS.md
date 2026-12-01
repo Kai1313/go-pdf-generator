@@ -35,7 +35,7 @@
 - [x] Implement panic-recovery middleware returning `500` JSON with `slog` stack trace logging.
 - [x] Extract shared PDF helpers into `internal/pdfkit` (page setup, wrapping, base64 logo decoding, header/footer, decimal/accounting/date formatting) and refactor `subsidiary_ledger` to reuse them.
 - [x] Extend template registry and HTTP layer for dual modes (`stream` `TemplateJob` and `document` `DocumentJob`), `GET /api/v1/templates`, and `POST /api/v1/reports/{template}` fallback.
-- [x] Implement declarative JSON table template engine loaded & validated at startup from `TEMPLATES_DIR` (with `templates/sample_ledger.json`).
+- [x] Implement declarative JSON table template engine loaded & validated at startup from `TEMPLATES_DIR`.
 - [x] Implement compiled `DocumentJob` starter template (`invoice`) for nested multi-section payloads.
 - [x] Update `Dockerfile`, `docker-compose.yml`, `README.md`, and add `docs/ADDING_TEMPLATES.md`.
 - [x] Add unit tests for panic recovery, template discovery, URL `{template}` fallback, declarative JSON table rendering, and `invoice` document rendering; run `go vet`, `go test`, and `go build`.

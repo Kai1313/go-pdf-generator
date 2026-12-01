@@ -21,11 +21,21 @@ import (
 )
 
 func TestRegistryOpenAndListWithJSONTemplates(t *testing.T) {
-	reg, err := NewDefaultRegistry(filepath.Join("..", "..", "templates"))
+	dir := t.TempDir()
+	_ = os.WriteFile(filepath.Join(dir, "dept_ledger.json"), []byte(`{
+		"name": "dept_ledger",
+		"title": "Department Ledger",
+		"columns": [
+			{ "key": "date", "header": "Date", "width_pct": 20, "align": "C", "format": "date" },
+			{ "key": "amount", "header": "Amount", "width_pct": 80, "align": "R", "format": "decimal", "total": true }
+		]
+	}`), 0o600)
+
+	reg, err := NewDefaultRegistry(dir)
 	if err != nil {
 		t.Fatalf("NewDefaultRegistry failed: %v", err)
 	}
-	for _, name := range []string{"subsidiary_ledger", "invoice", "sample_ledger"} {
+	for _, name := range []string{"subsidiary_ledger", "invoice", "dept_ledger"} {
 		if _, err := reg.Open(name); err != nil {
 			t.Fatalf("expected template %q: %v", name, err)
 		}
@@ -34,8 +44,8 @@ func TestRegistryOpenAndListWithJSONTemplates(t *testing.T) {
 		t.Fatalf("expected ErrInvalidPayload for unknown template, got %v", err)
 	}
 	list := reg.List()
-	if len(list) < 3 {
-		t.Fatalf("expected >= 3 templates listed, got %+v", list)
+	if len(list) != 3 {
+		t.Fatalf("expected 3 templates listed, got %+v", list)
 	}
 }
 
@@ -131,14 +141,31 @@ func TestSubsidiaryLedgerMURendererA4A3LogoAndMath(t *testing.T) {
 }
 
 func TestJSONTableAndInvoiceTemplates(t *testing.T) {
-	reg, err := NewDefaultRegistry(filepath.Join("..", "..", "templates"))
+	dir := t.TempDir()
+	_ = os.WriteFile(filepath.Join(dir, "dept_ledger.json"), []byte(`{
+		"name": "dept_ledger",
+		"title": "Department Ledger",
+		"paper": "A4",
+		"orientation": "landscape",
+		"group_by": "department",
+		"grand_total": true,
+		"columns": [
+			{ "key": "date", "header": "Date", "width_pct": 14, "align": "C", "format": "date" },
+			{ "key": "department", "header": "Department", "width_pct": 18, "align": "L", "format": "text" },
+			{ "key": "description", "header": "Description", "width_pct": 38, "align": "L", "format": "text" },
+			{ "key": "debit", "header": "Debit", "width_pct": 15, "align": "R", "format": "decimal", "total": true },
+			{ "key": "credit", "header": "Credit", "width_pct": 15, "align": "R", "format": "accounting", "total": true }
+		]
+	}`), 0o600)
+
+	reg, err := NewDefaultRegistry(dir)
 	if err != nil {
 		t.Fatalf("NewDefaultRegistry failed: %v", err)
 	}
 
-	// Declarative JSON table (sample_ledger)
+	// Declarative JSON table (dept_ledger)
 	tablePayload := `{
-		"template": "sample_ledger",
+		"template": "dept_ledger",
 		"meta": { "sDate": "2026-02-01", "date": "2026-02-06", "printed_by": "qa" },
 		"data": [
 			{ "date": "2026-02-01", "department": "Finance", "description": "Petty cash replenishment", "debit": "500000", "credit": "0" },
@@ -147,11 +174,11 @@ func TestJSONTableAndInvoiceTemplates(t *testing.T) {
 	}`
 	_, job, rows, err := model.ProcessReport(strings.NewReader(tablePayload), t.TempDir(), "", reg.Open)
 	if err != nil || rows != 2 {
-		t.Fatalf("sample_ledger ProcessReport failed: rows=%d err=%v", rows, err)
+		t.Fatalf("dept_ledger ProcessReport failed: rows=%d err=%v", rows, err)
 	}
 	var pdfBuf bytes.Buffer
 	if err := job.RenderTo(&pdfBuf); err != nil || !bytes.HasPrefix(pdfBuf.Bytes(), []byte("%PDF-")) {
-		t.Fatalf("sample_ledger RenderTo failed: %v", err)
+		t.Fatalf("dept_ledger RenderTo failed: %v", err)
 	}
 
 	// Compiled document (invoice)

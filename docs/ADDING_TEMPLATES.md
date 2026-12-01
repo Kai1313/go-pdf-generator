@@ -6,7 +6,25 @@
 
 ## Option 1: Declarative JSON Table Template (Zero Go Code)
 
-Drop a `*.json` file into `TEMPLATES_DIR` (default `./templates`, see [sample_ledger.json](file:///d:/kaisha/pindahan/projects/agy/pdfgen/templates/sample_ledger.json)) and restart the service.
+Drop a `*.json` file into `TEMPLATES_DIR` (default `./templates`) and restart the service. Example `department_ledger.json`:
+
+```json
+{
+  "name": "department_ledger",
+  "title": "Department Ledger",
+  "paper": "A4",
+  "orientation": "landscape",
+  "group_by": "department",
+  "grand_total": true,
+  "columns": [
+    { "key": "date", "header": "Date", "width_pct": 14, "align": "C", "format": "date" },
+    { "key": "department", "header": "Department", "width_pct": 18, "align": "L", "format": "text" },
+    { "key": "description", "header": "Description", "width_pct": 38, "align": "L", "format": "text" },
+    { "key": "debit", "header": "Debit", "width_pct": 15, "align": "R", "format": "decimal", "total": true },
+    { "key": "credit", "header": "Credit", "width_pct": 15, "align": "R", "format": "accounting", "total": true }
+  ]
+}
+```
 
 Supported fields:
 - `name` (required, unique): template identifier for `"template"` or `/api/v1/reports/{template}`
@@ -27,7 +45,7 @@ Supported fields:
 
 ## Option 2: Compiled Streaming Template (`model.TemplateJob`)
 
-Use this when a bulk report (50k+ rows) needs custom multi-row headers, running balances, or multi-level grouping in O(1) JSON RAM (see [subsidiary_ledger.go](file:///d:/kaisha/pindahan/projects/agy/pdfgen/internal/renderer/subsidiary_ledger.go)).
+Use this when a bulk report (50k+ rows) needs custom multi-row headers, running balances, or multi-level grouping in O(1) JSON RAM (see [subsidiary_ledger.go](../internal/renderer/subsidiary_ledger.go)).
 
 1. Create `internal/renderer/my_report.go` implementing `model.TemplateJob`:
    - `InitMeta(raw json.RawMessage) error`
@@ -35,18 +53,18 @@ Use this when a bulk report (50k+ rows) needs custom multi-row headers, running 
    - `Filename() string`
    - `Disposition() string`
    - `RenderTo(w io.Writer) error`
-2. Reuse [internal/pdfkit](file:///d:/kaisha/pindahan/projects/agy/pdfgen/internal/pdfkit/pdfkit.go) helpers (`NewPDF`, `SplitWrapped`, `DrawLogo`, `DrawPageNumberFooter`, `FormatDecimal`, `FormatAccounting`, `FormatDisplayDate`).
-3. Register in [registry.go](file:///d:/kaisha/pindahan/projects/agy/pdfgen/internal/renderer/registry.go) via `r.RegisterStream("my_report", "compiled", ...)`.
+2. Reuse [internal/pdfkit](../internal/pdfkit/pdfkit.go) helpers (`NewPDF`, `SplitWrapped`, `DrawLogo`, `DrawPageNumberFooter`, `FormatDecimal`, `FormatAccounting`, `FormatDisplayDate`).
+3. Register in [registry.go](../internal/renderer/registry.go) via `r.RegisterStream("my_report", "compiled", ...)`.
 
 ---
 
 ## Option 3: Compiled Document Template (`model.DocumentJob`)
 
-Use this for structured multi-section PDFs (invoices, POs, receipts, statements) with nested objects and multiple arrays (see [invoice.go](file:///d:/kaisha/pindahan/projects/agy/pdfgen/internal/renderer/invoice.go)).
+Use this for structured multi-section PDFs (invoices, POs, receipts, statements) with nested objects and multiple arrays (see [invoice.go](../internal/renderer/invoice.go)).
 
 1. Create `internal/renderer/my_doc.go` implementing `model.DocumentJob`:
    - `InitDocument(raw json.RawMessage) error`
    - `Filename() string`
    - `Disposition() string`
    - `RenderTo(w io.Writer) error`
-2. Register in [registry.go](file:///d:/kaisha/pindahan/projects/agy/pdfgen/internal/renderer/registry.go) via `r.RegisterDocument("my_doc", "compiled", ...)`.
+2. Register in [registry.go](../internal/renderer/registry.go) via `r.RegisterDocument("my_doc", "compiled", ...)`.

@@ -24,9 +24,9 @@ Stateless Go microservice that accepts JSON (optionally gzip-compressed), resolv
 
 1. `subsidiary_ledger` (`stream`, compiled): 16-column Subsidiary Ledger Report MU (`MU` & `IDR`, account grouping, `A4`/`A3`, base64 `logo`, `"data"` or `"model"`).
 2. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
-3. `sample_ledger` (`stream`, JSON): declarative table example in [templates/sample_ledger.json](file:///d:/kaisha/pindahan/projects/agy/pdfgen/templates/sample_ledger.json).
+3. Custom JSON templates (`stream`, JSON): drop `*.json` files into `TEMPLATES_DIR` (`./templates`) — no Go code required.
 
-See [docs/ADDING_TEMPLATES.md](file:///d:/kaisha/pindahan/projects/agy/pdfgen/docs/ADDING_TEMPLATES.md) to add your own reports.
+See [docs/ADDING_TEMPLATES.md](docs/ADDING_TEMPLATES.md) to add your own reports, and [docs/CALLING.md](docs/CALLING.md) for client integration examples (cURL, PHP/Laravel zero-`json_decode` passthrough, Node.js).
 
 ## Example Requests
 

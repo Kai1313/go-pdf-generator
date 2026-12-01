@@ -75,8 +75,7 @@ It serves as a starter engine supporting three template paths:
 {
   "templates": [
     { "name": "subsidiary_ledger", "mode": "stream", "source": "compiled" },
-    { "name": "invoice", "mode": "document", "source": "compiled" },
-    { "name": "sample_ledger", "mode": "stream", "source": "json" }
+    { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
 ```
