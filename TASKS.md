@@ -1,0 +1,41 @@
+# TASKS.md — Implementation Checklist
+
+## Phase 1: Project Setup & Infrastructure
+- [x] Initialize Go repository and folder structure (`/cmd/server`, `/internal/handler`, `/internal/renderer`, `/internal/middleware`, `/internal/model`).
+- [x] Add configuration loader via environment variables (`PORT`, `API_KEY`, `MAX_CONCURRENT_JOBS`, `MAX_BODY_MB`, `LOG_LEVEL`, `TMP_DIR`).
+- [x] Implement structured JSON logging (`log/slog`) with request ID, payload size, row count, and render duration.
+- [x] Create `GET /health` endpoint.
+- [x] Create multi-stage `Dockerfile` and `docker-compose.yml` for local testing and production deployment.
+
+## Phase 2: HTTP Layer, Security & Streaming
+- [x] Implement `X-API-Key` authentication middleware.
+- [x] Implement Gzip decompression middleware (inspects `Content-Encoding: gzip`, wraps `r.Body` with `gzip.NewReader`, enforces max decompressed byte limit via `io.LimitReader`).
+- [x] Implement concurrency limiter middleware using a semaphore channel (returns `503` if all worker slots are occupied).
+- [x] Build streaming JSON parser using `json.NewDecoder` that supports template selection, direct O(1) streaming, and temp-file spooling when `data`/`model` precedes `template`/metadata.
+
+## Phase 3: Templated PDF Renderer (`fpdf`)
+- [x] Create compiled Go template registry (`internal/renderer`) supporting per-template font/layout config (core `Helvetica` CP1252 default, optional UTF-8 `.ttf` font path).
+- [x] Implement `subsidiary_ledger` template:
+  - [x] Configure page setup (A4/A3 Landscape/Portrait, margins, `SplitLines`/`SplitText` wrapping).
+  - [x] Implement Page-1 header (logo, title, `Period`, `Slip`), repeating 2-row `MU`/`IDR` table headers on page splits, and `Page X of {nb}` footer.
+  - [x] Implement `(nm_acc, no_acc4)` grouping, `key == 0` initial balance logic, and per-account subtotals.
+  - [x] Implement exact accumulation using `shopspring/decimal` and accounting `(amount)` formatting.
+- [x] Switch routing to unified `POST /api/v1/reports` with `"template"` envelope, `"data"`/`"model"` alias, `"disposition"`, and `"output_filename"`.
+
+## Phase 4: Documentation & API Contract
+- [x] Add standalone `README.md` with setup, environment variables, template registry overview, and `curl` / gzip request examples.
+
+## Phase 5: Testing, Benchmarking & Container Verification
+- [x] Write unit tests verifying `decimal` math, group breaks, template registry, out-of-order JSON spooling, and CP1252 `SplitLines` wrapping.
+- [x] Generate/run synthetic 50,000-row & 100,000-row benchmarks and verify render time (`< 15s` for 50k rows) + peak RAM using `pprof`.
+- [x] Verify multi-stage `Dockerfile` build.
+
+## Phase 6: Headless Multi-Report Starter Architecture
+- [x] Rename Go module and project references from `erp-pdf-service` to `pdfgen`, and add `TEMPLATES_DIR` config (`./templates`).
+- [x] Implement panic-recovery middleware returning `500` JSON with `slog` stack trace logging.
+- [x] Extract shared PDF helpers into `internal/pdfkit` (page setup, wrapping, base64 logo decoding, header/footer, decimal/accounting/date formatting) and refactor `subsidiary_ledger` to reuse them.
+- [x] Extend template registry and HTTP layer for dual modes (`stream` `TemplateJob` and `document` `DocumentJob`), `GET /api/v1/templates`, and `POST /api/v1/reports/{template}` fallback.
+- [x] Implement declarative JSON table template engine loaded & validated at startup from `TEMPLATES_DIR` (with `templates/sample_ledger.json`).
+- [x] Implement compiled `DocumentJob` starter template (`invoice`) for nested multi-section payloads.
+- [x] Update `Dockerfile`, `docker-compose.yml`, `README.md`, and add `docs/ADDING_TEMPLATES.md`.
+- [x] Add unit tests for panic recovery, template discovery, URL `{template}` fallback, declarative JSON table rendering, and `invoice` document rendering; run `go vet`, `go test`, and `go build`.

@@ -1,0 +1,15 @@
+{
+  "name": "sample_ledger",
+  "title": "Sample Department Ledger",
+  "paper": "A4",
+  "orientation": "landscape",
+  "group_by": "department",
+  "grand_total": true,
+  "columns": [
+    { "key": "date", "header": "Date", "width_pct": 14, "align": "C", "format": "date" },
+    { "key": "department", "header": "Department", "width_pct": 18, "align": "L", "format": "text" },
+    { "key": "description", "header": "Description", "width_pct": 38, "align": "L", "format": "text" },
+    { "key": "debit", "header": "Debit", "width_pct": 15, "align": "R", "format": "decimal", "total": true },
+    { "key": "credit", "header": "Credit", "width_pct": 15, "align": "R", "format": "accounting", "total": true }
+  ]
+}

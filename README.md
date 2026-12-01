@@ -1,0 +1,55 @@
+# pdfgen — Headless PDF Rendering Microservice
+
+Stateless Go microservice that accepts JSON (optionally gzip-compressed), resolves a compiled or declarative report template, and streams back a rendered PDF binary.
+
+## Environment Variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `8484` | HTTP listen port |
+| `API_KEY` | `""` | Shared secret for `X-API-Key` (empty rejects `/api/v1/*` with `401`) |
+| `MAX_CONCURRENT_JOBS` | `3` | Max concurrent PDF jobs (`503` when full) |
+| `MAX_BODY_MB` | `50` | Max compressed/decompressed payload size in MiB (`413` on overflow) |
+| `LOG_LEVEL` | `info` | `slog` level (`debug`, `info`, `warn`, `error`) |
+| `TMP_DIR` | OS temp dir | Spool directory used when `data`/`model` precedes `template` or metadata |
+| `TEMPLATES_DIR` | `./templates` | Directory of declarative `*.json` table templates loaded at startup |
+
+## Endpoints
+
+- `GET /health` → public liveness + active worker count
+- `GET /api/v1/templates` → lists registered templates (`name`, `mode`, `source`)
+- `POST /api/v1/reports` or `POST /api/v1/reports/{template}` → renders PDF (`{template}` acts as fallback when `"template"` is omitted in JSON)
+
+## Built-in Templates
+
+1. `subsidiary_ledger` (`stream`, compiled): 16-column Subsidiary Ledger Report MU (`MU` & `IDR`, account grouping, `A4`/`A3`, base64 `logo`, `"data"` or `"model"`).
+2. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
+3. `sample_ledger` (`stream`, JSON): declarative table example in [templates/sample_ledger.json](file:///d:/kaisha/pindahan/projects/agy/pdfgen/templates/sample_ledger.json).
+
+See [docs/ADDING_TEMPLATES.md](file:///d:/kaisha/pindahan/projects/agy/pdfgen/docs/ADDING_TEMPLATES.md) to add your own reports.
+
+## Example Requests
+
+### List Templates
+
+```bash
+curl -H "X-API-Key: dev-local-key" http://localhost:8484/api/v1/templates
+```
+
+### Render Invoice (URL Template Fallback)
+
+```bash
+curl -X POST http://localhost:8484/api/v1/reports/invoice \
+  -H "X-API-Key: dev-local-key" \
+  -H "Content-Type: application/json" \
+  -d '{"invoice_no":"INV-001","issue_date":"2026-02-01","due_date":"2026-02-15","currency":"IDR","company":{"name":"PT Example","address":"Jakarta"},"customer":{"name":"PT Client","address":"Surabaya"},"items":[{"description":"Consulting","qty":"2","unit_price":"1500000"}],"tax_rate":"11"}' \
+  -o invoice.pdf
+```
+
+## Run & Test
+
+```bash
+go test ./...
+go test -bench=BenchmarkStreamAndRender -benchmem ./internal/renderer
+docker compose up --build
+```

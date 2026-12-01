@@ -1,0 +1,85 @@
+package renderer
+
+import (
+	"fmt"
+	"sort"
+
+	"pdfgen/internal/model"
+	"pdfgen/internal/pdfkit"
+)
+
+// TemplateInfo describes a registered template returned by GET /api/v1/templates.
+type TemplateInfo struct {
+	Name   string             `json:"name"`
+	Mode   model.TemplateMode `json:"mode"`
+	Source string             `json:"source"`
+}
+
+type registryEntry struct {
+	info    TemplateInfo
+	factory func() model.TemplateSpec
+}
+
+// Registry maps template names to compiled or declarative PDF job constructors.
+type Registry struct {
+	entries map[string]registryEntry
+}
+
+// NewDefaultRegistry creates a Registry with built-in compiled templates and loads any
+// declarative *.json table templates found in templatesDir.
+func NewDefaultRegistry(templatesDir string) (*Registry, error) {
+	r := &Registry{entries: make(map[string]registryEntry)}
+	r.RegisterStream("subsidiary_ledger", "compiled", func() model.TemplateJob {
+		return NewSubsidiaryLedgerJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterDocument("invoice", "compiled", func() model.DocumentJob {
+		return NewInvoiceJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	if templatesDir != "" {
+		if err := r.LoadJSONDir(templatesDir); err != nil {
+			return nil, err
+		}
+	}
+	return r, nil
+}
+
+// RegisterStream registers a streaming row-based template.
+func (r *Registry) RegisterStream(name, source string, factory func() model.TemplateJob) {
+	r.entries[name] = registryEntry{
+		info: TemplateInfo{Name: name, Mode: model.ModeStream, Source: source},
+		factory: func() model.TemplateSpec {
+			return model.TemplateSpec{Mode: model.ModeStream, Stream: factory()}
+		},
+	}
+}
+
+// RegisterDocument registers a structured multi-section document template.
+func (r *Registry) RegisterDocument(name, source string, factory func() model.DocumentJob) {
+	r.entries[name] = registryEntry{
+		info: TemplateInfo{Name: name, Mode: model.ModeDocument, Source: source},
+		factory: func() model.TemplateSpec {
+			return model.TemplateSpec{Mode: model.ModeDocument, Doc: factory()}
+		},
+	}
+}
+
+// Open constructs a new TemplateSpec for the requested template name.
+func (r *Registry) Open(name string) (model.TemplateSpec, error) {
+	entry, ok := r.entries[name]
+	if !ok {
+		return model.TemplateSpec{}, fmt.Errorf("%w: unknown template %q", model.ErrInvalidPayload, name)
+	}
+	return entry.factory(), nil
+}
+
+// List returns metadata for all registered templates sorted by name.
+func (r *Registry) List() []TemplateInfo {
+	out := make([]TemplateInfo, 0, len(r.entries))
+	for _, entry := range r.entries {
+		out = append(out, entry.info)
+	}
+	sort.Slice(out, func(i, j int) bool {
+		return out[i].Name < out[j].Name
+	})
+	return out
+}
