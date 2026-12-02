@@ -27,8 +27,9 @@ Browser-based PDF sidecars (Chromium / Gotenberg / wkhtmltopdf) excel at complex
 ## Built-in Templates
 
 1. `subsidiary_ledger` (`stream`, compiled): 16-column Subsidiary Ledger Report MU (`MU` & `IDR`, account grouping, `A4`/`A3`, base64 `logo`, `"data"` or `"model"`).
-2. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
-3. Custom JSON templates (`stream`, JSON): drop `*.json` files into `TEMPLATES_DIR` (`./templates`) — no Go code required.
+2. `journal_memorial` (`stream`, compiled): 15-column Journal Memorial Report (`journal_id`-grouped running balance, `1.500.000,00` format, `d-m-Y` / `d/m/Y H:i:s` dates, `"data"` or `"model"`).
+3. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
+4. Custom JSON templates (`stream`, JSON): drop `*.json` files into `TEMPLATES_DIR` (`./templates`) — no Go code required.
 
 See [docs/ADDING_TEMPLATES.md](docs/ADDING_TEMPLATES.md) to add your own reports, and [docs/CALLING.md](docs/CALLING.md) for client integration examples (cURL, PHP/Laravel zero-`json_decode` passthrough, Node.js).
 

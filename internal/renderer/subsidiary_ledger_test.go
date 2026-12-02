@@ -35,7 +35,7 @@ func TestRegistryOpenAndListWithJSONTemplates(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewDefaultRegistry failed: %v", err)
 	}
-	for _, name := range []string{"subsidiary_ledger", "invoice", "dept_ledger"} {
+	for _, name := range []string{"subsidiary_ledger", "journal_memorial", "invoice", "dept_ledger"} {
 		if _, err := reg.Open(name); err != nil {
 			t.Fatalf("expected template %q: %v", name, err)
 		}
@@ -44,8 +44,8 @@ func TestRegistryOpenAndListWithJSONTemplates(t *testing.T) {
 		t.Fatalf("expected ErrInvalidPayload for unknown template, got %v", err)
 	}
 	list := reg.List()
-	if len(list) != 3 {
-		t.Fatalf("expected 3 templates listed, got %+v", list)
+	if len(list) != 4 {
+		t.Fatalf("expected 4 templates listed, got %+v", list)
 	}
 }
 

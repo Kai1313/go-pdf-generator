@@ -48,7 +48,8 @@ if ($rawTrimmed === '' || $rawTrimmed[0] !== '{') {
 $logoPath = public_path('images/logo.png');
 $logoBase64 = is_file($logoPath) ? base64_encode(file_get_contents($logoPath)) : '';
 
-// Prepend metadata onto raw JSON object without json_decode()
+// Prepend metadata onto raw JSON object without json_decode().
+// Switch 'template' to 'journal_memorial' for the Journal Memorial Report (sDate/date optional).
 $prefix = json_encode(array(
     'template'        => 'subsidiary_ledger',
     'sDate'           => $sDate,

@@ -205,22 +205,42 @@ func SafePDFFilename(preferred, alt, fallback string) string {
 	return fallback
 }
 
-// FormatDisplayDate formats common ISO dates into "02-Jan-2006".
-func FormatDisplayDate(raw string) string {
+// FormatDate formats common ISO date/datetime strings using outLayout.
+func FormatDate(raw, outLayout string) string {
 	s := strings.TrimSpace(raw)
 	if s == "" {
 		return ""
 	}
-	for _, layout := range []string{"2006-01-02", time.RFC3339, "2006-01-02 15:04:05"} {
+	for _, layout := range []string{
+		"2006-01-02",
+		time.RFC3339,
+		"2006-01-02 15:04:05",
+		"2006-01-02 15:04:05.000",
+		"2006-01-02T15:04:05",
+	} {
 		if t, err := time.Parse(layout, s); err == nil {
-			return t.Format("02-Jan-2006")
+			return t.Format(outLayout)
 		}
 	}
 	return s
 }
 
-// FormatDecimal formats a decimal with comma thousand separators and 2 fractional digits.
+// FormatDisplayDate formats common ISO dates into "02-Jan-2006".
+func FormatDisplayDate(raw string) string {
+	return FormatDate(raw, "02-Jan-2006")
+}
+
+// FormatDecimal formats a decimal with comma thousand separators and dot decimal (1,234.56).
 func FormatDecimal(d decimal.Decimal) string {
+	return formatDecimalSep(d, ',', '.')
+}
+
+// FormatDecimalEU formats a decimal with dot thousand separators and comma decimal (1.234,56).
+func FormatDecimalEU(d decimal.Decimal) string {
+	return formatDecimalSep(d, '.', ',')
+}
+
+func formatDecimalSep(d decimal.Decimal, thousandSep, decimalSep byte) string {
 	s := d.StringFixed(2)
 	neg := strings.HasPrefix(s, "-")
 	if neg {
@@ -229,9 +249,9 @@ func FormatDecimal(d decimal.Decimal) string {
 	intPart, fracPart, _ := strings.Cut(s, ".")
 	if len(intPart) <= 3 {
 		if neg {
-			return "-" + intPart + "." + fracPart
+			return "-" + intPart + string(decimalSep) + fracPart
 		}
-		return intPart + "." + fracPart
+		return intPart + string(decimalSep) + fracPart
 	}
 
 	var out strings.Builder
@@ -244,10 +264,10 @@ func FormatDecimal(d decimal.Decimal) string {
 	}
 	out.WriteString(intPart[:rem])
 	for i := rem; i < len(intPart); i += 3 {
-		out.WriteByte(',')
+		out.WriteByte(thousandSep)
 		out.WriteString(intPart[i : i+3])
 	}
-	out.WriteByte('.')
+	out.WriteByte(decimalSep)
 	out.WriteString(fracPart)
 	return out.String()
 }

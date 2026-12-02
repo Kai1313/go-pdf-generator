@@ -80,7 +80,18 @@ func TestReportsAndTemplatesEndpoints(t *testing.T) {
 		t.Fatalf("expected 200 PDF via URL template fallback, got %d %q", rec.Code, rec.Body.String())
 	}
 
-	// 4. Unknown template -> 400
+	// 4. POST /api/v1/reports/journal_memorial URL fallback
+	jmBody := `{"model":[{"journal_date":"2026-02-01","no_acc4":"111.01","nm_acc":"KAS","journal_id":"JV-1","Description":"Test","debet":"1000","credit":"0"}],"disposition":"inline"}`
+	req = httptest.NewRequest(http.MethodPost, "/api/v1/reports/journal_memorial", strings.NewReader(jmBody))
+	req.Header.Set("X-API-Key", "secret")
+	req.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !bytes.HasPrefix(rec.Body.Bytes(), []byte("%PDF-")) {
+		t.Fatalf("expected 200 PDF for journal_memorial, got %d %q", rec.Code, rec.Body.String())
+	}
+
+	// 5. Unknown template -> 400
 	req = httptest.NewRequest(http.MethodPost, "/api/v1/reports", strings.NewReader(`{"template":"nonexistent","meta":{},"data":[]}`))
 	req.Header.Set("X-API-Key", "secret")
 	req.Header.Set("Content-Type", "application/json")

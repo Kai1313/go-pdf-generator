@@ -13,6 +13,12 @@ func TestFormattingAndNormalization(t *testing.T) {
 	if got := FormatDecimal(decimal.RequireFromString("13517300.5")); got != "13,517,300.50" {
 		t.Fatalf("unexpected decimal: %q", got)
 	}
+	if got := FormatDecimalEU(decimal.RequireFromString("-1500000.25")); got != "-1.500.000,25" {
+		t.Fatalf("unexpected EU decimal: %q", got)
+	}
+	if got := FormatDate("2026-02-01 14:30:05", "02/01/2006 15:04:05"); got != "01/02/2026 14:30:05" {
+		t.Fatalf("unexpected formatted datetime: %q", got)
+	}
 	if got := FormatDisplayDate("2026-02-01"); got != "01-Feb-2026" {
 		t.Fatalf("unexpected date: %q", got)
 	}
