@@ -39,3 +39,7 @@
 - [x] Implement compiled `DocumentJob` starter template (`invoice`) for nested multi-section payloads.
 - [x] Update `Dockerfile`, `docker-compose.yml`, `README.md`, and add `docs/ADDING_TEMPLATES.md`.
 - [x] Add unit tests for panic recovery, template discovery, URL `{template}` fallback, declarative JSON table rendering, and `invoice` document rendering; run `go vet`, `go test`, and `go build`.
+
+## Subsidiary Ledger default variant
+- [x] Implement `subsidiary_ledger_default` template (11 columns, EU format, skip zero rows, per-account running balance and subtotal) with tests.
+- [x] App side: route default blade to this template (`ReportController@subsidiaryLedger`).
