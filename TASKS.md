@@ -47,3 +47,8 @@
 ## GL(PPN) VS Transaction
 - [x] Add compiled `gl_ppn_vs_transaction` template (5 columns, per-row diff, total of all diffs, empty message) with tests.
 - [x] App side: route `generalLadger` PDF to this template; verify in browser.
+
+## PAV Outstanding
+- [x] Add compiled `pav_outstanding_detail` (14 cols) and `pav_outstanding_summary` (11 cols) templates with totals, wrapped text cells, empty message, and tests.
+- [x] App side: route `pavOutstandingReport` PDF (detail + summary) to these templates.
+- [ ] Verify in browser against Excel totals.

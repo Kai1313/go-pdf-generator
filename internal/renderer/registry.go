@@ -41,6 +41,12 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r.RegisterStream("gl_ppn_vs_transaction", "compiled", func() model.TemplateJob {
 		return NewGLPPNVsTransactionJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
+	r.RegisterStream("pav_outstanding_detail", "compiled", func() model.TemplateJob {
+		return NewPAVOutstandingDetailJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("pav_outstanding_summary", "compiled", func() model.TemplateJob {
+		return NewPAVOutstandingSummaryJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
 	r.RegisterDocument("invoice", "compiled", func() model.DocumentJob {
 		return NewInvoiceJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})

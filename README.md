@@ -30,7 +30,9 @@ Browser-based PDF sidecars (Chromium / Gotenberg / wkhtmltopdf) excel at complex
 2. `subsidiary_ledger_default` (`stream`, compiled): plain 11-column Subsidiary Ledger (EU number format, no logo, per-account running balance and subtotal; zero debet/credit rows skipped).
 3. `journal_memorial` (`stream`, compiled): 15-column Journal Memorial Report (`journal_id`-grouped running balance, `1.500.000,00` format, `d-m-Y` / `d/m/Y H:i:s` dates, `"data"` or `"model"`).
 4. `gl_ppn_vs_transaction` (`stream`, compiled): GL(PPN) VS Transaction report. Row = `transaction_id`, `tanggal`, `ppn_jurnal`, `ppn_trans`; Diff = jurnal - trans; Total = sum of all diffs. Meta: `month`, `year`.
-4. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
+5. `pav_outstanding_detail` (`stream`, compiled): Outstanding PAV per journal line (14 cols). Row = `journal_id`, `journal_date`, `journal_type`, `from`, `journal_id_detail`, `journal_date_detail`, `no_transaction`, `nm_acc`, `debet`, `credit`, `currency_debet`, `currency_credit`, `transaction_id`, `shipping_id`, `notes`. Meta: `sDate`, `date`. Totals of the 4 amounts.
+6. `pav_outstanding_summary` (`stream`, compiled): Outstanding PAV per PAV (11 cols). Row = `journal_id`, `journal_date`, `journal_type` (`BPPSupplier`/`BPPShipper`/`BPPOther` shown as `BPP ...`), `notes`, `from`, `no_acc5`, `journal_id_detail`, amounts. Meta: `sDate`, `date`.
+7. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
 4. Custom JSON templates (`stream`, JSON): drop `*.json` files into `TEMPLATES_DIR` (`./templates`) — no Go code required.
 
 See [docs/ADDING_TEMPLATES.md](docs/ADDING_TEMPLATES.md) to add your own reports, and [docs/CALLING.md](docs/CALLING.md) for client integration examples (cURL, PHP/Laravel zero-`json_decode` passthrough, Node.js).
