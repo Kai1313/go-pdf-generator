@@ -43,3 +43,7 @@
 ## Subsidiary Ledger default variant
 - [x] Implement `subsidiary_ledger_default` template (11 columns, EU format, skip zero rows, per-account running balance and subtotal) with tests.
 - [x] App side: route default blade to this template (`ReportController@subsidiaryLedger`).
+
+## GL(PPN) VS Transaction
+- [x] Add compiled `gl_ppn_vs_transaction` template (5 columns, per-row diff, total of all diffs, empty message) with tests.
+- [x] App side: route `generalLadger` PDF to this template; verify in browser.

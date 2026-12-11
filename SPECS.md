@@ -77,6 +77,7 @@ It serves as a starter engine supporting three template paths:
     { "name": "subsidiary_ledger", "mode": "stream", "source": "compiled" },
     { "name": "subsidiary_ledger_default", "mode": "stream", "source": "compiled" },
     { "name": "journal_memorial", "mode": "stream", "source": "compiled" },
+    { "name": "gl_ppn_vs_transaction", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
