@@ -49,7 +49,7 @@ func TestReportsAndTemplatesEndpoints(t *testing.T) {
 	}
 
 	// 2. POST /api/v1/reports (gzip + model alias + inline)
-	payload := `{"template":"subsidiary_ledger","model":[{"indexs":"1","nm_acc":"KAS KANTOR","journal_date":"2026-02-01","journal_id":null,"Description":"Initial Balance","Notes":null,"transaction_id":null,"journalTransactionID":null,"debet":"0.00","credit":"0.00","debet_mu":"0.00","credit_mu":"0.00","currency_name":"IDR","rate":"0.00","no_acc4":"111.01","balance_currency":"0.00","balance":"13517300.00"}],"sDate":"2026-02-01","date":"2026-02-06","countAcc":0,"nameAcc":[],"paper":"A4","disposition":"inline","output_filename":"subsidiaryLedger.pdf","filename":"report/reportAcc/subsidiaryledger-report"}`
+	payload := `{"template":"subsidiary_ledger_mu","model":[{"indexs":"1","nm_acc":"KAS KANTOR","journal_date":"2026-02-01","journal_id":null,"Description":"Initial Balance","Notes":null,"transaction_id":null,"journalTransactionID":null,"debet":"0.00","credit":"0.00","debet_mu":"0.00","credit_mu":"0.00","currency_name":"IDR","rate":"0.00","no_acc4":"111.01","balance_currency":"0.00","balance":"13517300.00"}],"sDate":"2026-02-01","date":"2026-02-06","countAcc":0,"nameAcc":[],"paper":"A4","disposition":"inline","output_filename":"subsidiaryLedger.pdf","filename":"report/reportAcc/subsidiaryledger-report"}`
 	var gzBuf bytes.Buffer
 	gz := gzip.NewWriter(&gzBuf)
 	_, _ = gz.Write([]byte(payload))

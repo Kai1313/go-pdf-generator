@@ -4,7 +4,7 @@ All `/api/v1/*` endpoints require `X-API-Key: <API_KEY>` and `Content-Type: appl
 
 ---
 
-## 1. cURL (Gzip + `subsidiary_ledger`)
+## 1. cURL (Gzip + `subsidiary_ledger_mu`)
 
 ```bash
 gzip -c payload.json | curl -X POST http://localhost:8484/api/v1/reports \
@@ -51,7 +51,7 @@ $logoBase64 = is_file($logoPath) ? base64_encode(file_get_contents($logoPath)) :
 // Prepend metadata onto raw JSON object without json_decode().
 // Switch 'template' to 'journal_memorial' for the Journal Memorial Report (sDate/date optional).
 $prefix = json_encode(array(
-    'template'        => 'subsidiary_ledger',
+    'template'        => 'subsidiary_ledger_mu',
     'sDate'           => $sDate,
     'date'            => $eDate,
     'paper'           => 'A4',        // 'A4' or 'A3'

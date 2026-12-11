@@ -53,7 +53,7 @@ func (j *testDocJob) RenderTo(io.Writer) error { return nil }
 
 func openTestTemplate(name string) (TemplateSpec, error) {
 	switch name {
-	case "subsidiary_ledger":
+	case "subsidiary_ledger_mu":
 		return TemplateSpec{Mode: ModeStream, Stream: &testStreamJob{}}, nil
 	case "invoice":
 		return TemplateSpec{Mode: ModeDocument, Doc: &testDocJob{}}, nil
@@ -72,20 +72,20 @@ func TestProcessReportModesAndFallbacks(t *testing.T) {
 	}{
 		{
 			name: "template_meta_data_direct",
-			body: fmt.Sprintf(`{"template":"subsidiary_ledger","meta":{"sDate":"2026-02-01","date":"2026-02-06","countAcc":0,"nameAcc":[],"paper":"A4"},"data":[%s]}`, sampleRow),
+			body: fmt.Sprintf(`{"template":"subsidiary_ledger_mu","meta":{"sDate":"2026-02-01","date":"2026-02-06","countAcc":0,"nameAcc":[],"paper":"A4"},"data":[%s]}`, sampleRow),
 		},
 		{
 			name: "flat_data_before_meta_spooled",
-			body: fmt.Sprintf(`{"data":[%s],"date":"2026-02-06","sDate":"2026-02-01","countAcc":0,"nameAcc":[],"paper":"A3","template":"subsidiary_ledger"}`, sampleRow),
+			body: fmt.Sprintf(`{"data":[%s],"date":"2026-02-06","sDate":"2026-02-01","countAcc":0,"nameAcc":[],"paper":"A3","template":"subsidiary_ledger_mu"}`, sampleRow),
 		},
 		{
 			name:     "url_template_fallback_stream",
-			fallback: "subsidiary_ledger",
+			fallback: "subsidiary_ledger_mu",
 			body:     fmt.Sprintf(`{"meta":{"sDate":"2026-02-01","date":"2026-02-06"},"data":[%s]}`, sampleRow),
 		},
 		{
 			name: "zero_decode_php_model_alias_with_trailing_count_acc",
-			body: fmt.Sprintf(`{"template":"subsidiary_ledger","sDate":"2026-02-01","date":"2026-02-06","disposition":"inline","output_filename":"subsidiaryLedger.pdf","model":[%s],"countAcc":1,"nameAcc":["KAS KANTOR"],"filename":"report/reportAcc/subsidiaryledger-report"}`, sampleRow),
+			body: fmt.Sprintf(`{"template":"subsidiary_ledger_mu","sDate":"2026-02-01","date":"2026-02-06","disposition":"inline","output_filename":"subsidiaryLedger.pdf","model":[%s],"countAcc":1,"nameAcc":["KAS KANTOR"],"filename":"report/reportAcc/subsidiaryledger-report"}`, sampleRow),
 		},
 	}
 
@@ -96,7 +96,7 @@ func TestProcessReportModesAndFallbacks(t *testing.T) {
 			if err != nil {
 				t.Fatalf("unexpected error: %v", err)
 			}
-			if tpl != "subsidiary_ledger" || rows != 1 {
+			if tpl != "subsidiary_ledger_mu" || rows != 1 {
 				t.Fatalf("got tpl=%q rows=%d", tpl, rows)
 			}
 			tj := job.(*testStreamJob)
@@ -123,11 +123,11 @@ func TestProcessReportValidationErrors(t *testing.T) {
 	}{
 		{"missing_template", `{"meta":{"sDate":"2026-02-01","date":"2026-02-06"},"data":[]}`},
 		{"unknown_template", `{"template":"unknown","meta":{"sDate":"2026-02-01","date":"2026-02-06"},"data":[]}`},
-		{"missing_dates", `{"template":"subsidiary_ledger","meta":{"paper":"A4"},"data":[]}`},
-		{"bad_paper", `{"template":"subsidiary_ledger","meta":{"sDate":"2026-02-01","date":"2026-02-06","paper":"LETTER"},"data":[]}`},
-		{"malformed_json", `{"template":"subsidiary_ledger","meta":`},
-		{"missing_data", `{"template":"subsidiary_ledger","meta":{"sDate":"2026-02-01","date":"2026-02-06"}}`},
-		{"trailing_garbage", `{"template":"subsidiary_ledger","meta":{"sDate":"2026-02-01","date":"2026-02-06"},"data":[]} trailing`},
+		{"missing_dates", `{"template":"subsidiary_ledger_mu","meta":{"paper":"A4"},"data":[]}`},
+		{"bad_paper", `{"template":"subsidiary_ledger_mu","meta":{"sDate":"2026-02-01","date":"2026-02-06","paper":"LETTER"},"data":[]}`},
+		{"malformed_json", `{"template":"subsidiary_ledger_mu","meta":`},
+		{"missing_data", `{"template":"subsidiary_ledger_mu","meta":{"sDate":"2026-02-01","date":"2026-02-06"}}`},
+		{"trailing_garbage", `{"template":"subsidiary_ledger_mu","meta":{"sDate":"2026-02-01","date":"2026-02-06"},"data":[]} trailing`},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

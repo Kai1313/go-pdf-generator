@@ -35,7 +35,7 @@ func TestRegistryOpenAndListWithJSONTemplates(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewDefaultRegistry failed: %v", err)
 	}
-	for _, name := range []string{"subsidiary_ledger", "subsidiary_ledger_default", "journal_memorial", "invoice", "dept_ledger"} {
+	for _, name := range []string{"subsidiary_ledger_mu", "subsidiary_ledger", "journal_memorial", "invoice", "dept_ledger"} {
 		if _, err := reg.Open(name); err != nil {
 			t.Fatalf("expected template %q: %v", name, err)
 		}
@@ -256,7 +256,7 @@ func TestCP1252AndReplacementRuneDoNotPanic(t *testing.T) {
 
 func buildSyntheticLedgerJSON(rows int) []byte {
 	var buf bytes.Buffer
-	buf.WriteString(`{"template":"subsidiary_ledger","meta":{"sDate":"2026-01-01","date":"2026-03-31","countAcc":0,"nameAcc":[],"paper":"A4"},"data":[`)
+	buf.WriteString(`{"template":"subsidiary_ledger_mu","meta":{"sDate":"2026-01-01","date":"2026-03-31","countAcc":0,"nameAcc":[],"paper":"A4"},"data":[`)
 	for i := 0; i < rows; i++ {
 		if i > 0 {
 			buf.WriteByte(',')

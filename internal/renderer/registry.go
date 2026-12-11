@@ -29,10 +29,10 @@ type Registry struct {
 // declarative *.json table templates found in templatesDir.
 func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r := &Registry{entries: make(map[string]registryEntry)}
-	r.RegisterStream("subsidiary_ledger", "compiled", func() model.TemplateJob {
+	r.RegisterStream("subsidiary_ledger_mu", "compiled", func() model.TemplateJob {
 		return NewSubsidiaryLedgerJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
-	r.RegisterStream("subsidiary_ledger_default", "compiled", func() model.TemplateJob {
+	r.RegisterStream("subsidiary_ledger", "compiled", func() model.TemplateJob {
 		return NewSubsidiaryLedgerDefaultJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
 	r.RegisterStream("journal_memorial", "compiled", func() model.TemplateJob {

@@ -15,7 +15,7 @@
 
 ## Phase 3: Templated PDF Renderer (`fpdf`)
 - [x] Create compiled Go template registry (`internal/renderer`) supporting per-template font/layout config (core `Helvetica` CP1252 default, optional UTF-8 `.ttf` font path).
-- [x] Implement `subsidiary_ledger` template:
+- [x] Implement `subsidiary_ledger_mu` template:
   - [x] Configure page setup (A4/A3 Landscape/Portrait, margins, `SplitLines`/`SplitText` wrapping).
   - [x] Implement Page-1 header (logo, title, `Period`, `Slip`), repeating 2-row `MU`/`IDR` table headers on page splits, and `Page X of {nb}` footer.
   - [x] Implement `(nm_acc, no_acc4)` grouping, `key == 0` initial balance logic, and per-account subtotals.
@@ -33,7 +33,7 @@
 ## Phase 6: Headless Multi-Report Starter Architecture
 - [x] Rename Go module and project references to `github.com/Kai1313/go-pdf-generator`, and add `TEMPLATES_DIR` config (`./templates`).
 - [x] Implement panic-recovery middleware returning `500` JSON with `slog` stack trace logging.
-- [x] Extract shared PDF helpers into `internal/pdfkit` (page setup, wrapping, base64 logo decoding, header/footer, decimal/accounting/date formatting) and refactor `subsidiary_ledger` to reuse them.
+- [x] Extract shared PDF helpers into `internal/pdfkit` (page setup, wrapping, base64 logo decoding, header/footer, decimal/accounting/date formatting) and refactor `subsidiary_ledger_mu` to reuse them.
 - [x] Extend template registry and HTTP layer for dual modes (`stream` `TemplateJob` and `document` `DocumentJob`), `GET /api/v1/templates`, and `POST /api/v1/reports/{template}` fallback.
 - [x] Implement declarative JSON table template engine loaded & validated at startup from `TEMPLATES_DIR`.
 - [x] Implement compiled `DocumentJob` starter template (`invoice`) for nested multi-section payloads.
@@ -41,7 +41,7 @@
 - [x] Add unit tests for panic recovery, template discovery, URL `{template}` fallback, declarative JSON table rendering, and `invoice` document rendering; run `go vet`, `go test`, and `go build`.
 
 ## Subsidiary Ledger default variant
-- [x] Implement `subsidiary_ledger_default` template (11 columns, EU format, skip zero rows, per-account running balance and subtotal) with tests.
+- [x] Implement `subsidiary_ledger` template (11 columns, EU format, skip zero rows, per-account running balance and subtotal) with tests.
 - [x] App side: route default blade to this template (`ReportController@subsidiaryLedger`).
 
 ## GL(PPN) VS Transaction

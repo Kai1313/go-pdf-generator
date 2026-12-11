@@ -26,8 +26,8 @@ Browser-based PDF sidecars (Chromium / Gotenberg / wkhtmltopdf) excel at complex
 
 ## Built-in Templates
 
-1. `subsidiary_ledger` (`stream`, compiled): 16-column Subsidiary Ledger Report MU (`MU` & `IDR`, account grouping, `A4`/`A3`, base64 `logo`, `"data"` or `"model"`).
-2. `subsidiary_ledger_default` (`stream`, compiled): plain 11-column Subsidiary Ledger (EU number format, no logo, per-account running balance and subtotal; zero debet/credit rows skipped).
+1. `subsidiary_ledger_mu` (`stream`, compiled): 16-column Subsidiary Ledger Report MU (`MU` & `IDR`, account grouping, `A4`/`A3`, base64 `logo`, `"data"` or `"model"`).
+2. `subsidiary_ledger` (`stream`, compiled): plain 11-column Subsidiary Ledger (EU number format, no logo, per-account running balance and subtotal; zero debet/credit rows skipped).
 3. `journal_memorial` (`stream`, compiled): 15-column Journal Memorial Report (`journal_id`-grouped running balance, `1.500.000,00` format, `d-m-Y` / `d/m/Y H:i:s` dates, `"data"` or `"model"`).
 4. `gl_ppn_vs_transaction` (`stream`, compiled): GL(PPN) VS Transaction report. Row = `transaction_id`, `tanggal`, `ppn_jurnal`, `ppn_trans`; Diff = jurnal - trans; Total = sum of all diffs. Meta: `month`, `year`.
 5. `pav_outstanding_detail` (`stream`, compiled): Outstanding PAV per journal line (14 cols). Row = `journal_id`, `journal_date`, `journal_type`, `from`, `journal_id_detail`, `journal_date_detail`, `no_transaction`, `nm_acc`, `debet`, `credit`, `currency_debet`, `currency_credit`, `transaction_id`, `shipping_id`, `notes`. Meta: `sDate`, `date`. Totals of the 4 amounts.

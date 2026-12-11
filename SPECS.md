@@ -5,7 +5,7 @@
 
 It serves as a starter engine supporting three template paths:
 1. **Declarative JSON Table Templates** (`TEMPLATES_DIR/*.json`): zero-code tabular reports with column formatting, single-level `group_by` subtotals, and optional `grand_total`.
-2. **Compiled Streaming Templates (`TemplateJob`)**: O(1)-RAM streaming Go renderers for high-volume (50k+ row) complex reports (e.g., `subsidiary_ledger`).
+2. **Compiled Streaming Templates (`TemplateJob`)**: O(1)-RAM streaming Go renderers for high-volume (50k+ row) complex reports (e.g., `subsidiary_ledger_mu`).
 3. **Compiled Document Templates (`DocumentJob`)**: structured multi-section Go renderers for nested payloads such as invoices, POs, or financial statements (starter: `invoice`).
 
 * **Out of Scope:** Direct database connections, async job queues, and client-specific ERP glue code.
@@ -74,8 +74,8 @@ It serves as a starter engine supporting three template paths:
 ```json
 {
   "templates": [
+    { "name": "subsidiary_ledger_mu", "mode": "stream", "source": "compiled" },
     { "name": "subsidiary_ledger", "mode": "stream", "source": "compiled" },
-    { "name": "subsidiary_ledger_default", "mode": "stream", "source": "compiled" },
     { "name": "journal_memorial", "mode": "stream", "source": "compiled" },
     { "name": "gl_ppn_vs_transaction", "mode": "stream", "source": "compiled" },
     { "name": "pav_outstanding_detail", "mode": "stream", "source": "compiled" },
@@ -94,11 +94,11 @@ It serves as a starter engine supporting three template paths:
   * `Content-Type`: `application/json` (Required)
   * `Content-Encoding`: `gzip` (Recommended for payloads > 1 MB)
 
-* **Stream Mode Request Envelope (`subsidiary_ledger` & JSON table templates):**
+* **Stream Mode Request Envelope (`subsidiary_ledger_mu` & JSON table templates):**
   Metadata fields may be nested under `"meta"` or sent flat at the top level alongside `"template"` and `"data"` (or `"model"`).
 ```json
 {
-  "template": "subsidiary_ledger",
+  "template": "subsidiary_ledger_mu",
   "meta": {
     "report_title": "Subsidiary Ledger Report MU",
     "sDate": "2026-02-01",
@@ -154,7 +154,7 @@ It serves as a starter engine supporting three template paths:
 ---
 
 ## 6. Non-Functional Requirements & Guardrails
-* **Performance:** Render a 50,000-row `subsidiary_ledger` in under **15 seconds**.
+* **Performance:** Render a 50,000-row `subsidiary_ledger_mu` in under **15 seconds**.
 * **Memory Safety:**
   * Stream-parse `data`/`model` row-by-row using `json.NewDecoder`; when rows precede `template` or metadata, spool individual rows to a temporary file in `TMP_DIR` to maintain O(1) JSON memory.
   * Cap concurrent PDF generations via a buffered channel semaphore (`MAX_CONCURRENT_JOBS`).
