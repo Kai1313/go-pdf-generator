@@ -51,4 +51,10 @@
 ## PAV Outstanding
 - [x] Add compiled `pav_outstanding_detail` (14 cols) and `pav_outstanding_summary` (11 cols) templates with totals, wrapped text cells, empty message, and tests.
 - [x] App side: route `pavOutstandingReport` PDF (detail + summary) to these templates.
-- [ ] Verify in browser against Excel totals.
+- [x] Verify in browser against Excel totals.
+
+## Sales Report
+- [x] Add compiled `sales_report_detail` (26 cols, A3) and `sales_report_summary` (18 cols) templates with totals, wrapped cells, empty message, and tests.
+- [x] App side: route `salesReportByDetail` / `salesReportBySummary` PDF to these templates.
+- [x] Verify in browser against Excel (row count, Grandtotal sums).
+- [x] Decide: `salesReportByDetail` calls summary when `reportType == 'salesdetail'` (see notes in plan).
