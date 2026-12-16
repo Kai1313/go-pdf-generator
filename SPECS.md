@@ -82,6 +82,7 @@ It serves as a starter engine supporting three template paths:
     { "name": "pav_outstanding_summary", "mode": "stream", "source": "compiled" },
     { "name": "sales_report_detail", "mode": "stream", "source": "compiled" },
     { "name": "sales_report_summary", "mode": "stream", "source": "compiled" },
+    { "name": "slip_report", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }

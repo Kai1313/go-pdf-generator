@@ -53,6 +53,9 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r.RegisterStream("sales_report_summary", "compiled", func() model.TemplateJob {
 		return NewSalesReportSummaryJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
+	r.RegisterStream("slip_report", "compiled", func() model.TemplateJob {
+		return NewSlipReportJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
 	r.RegisterDocument("invoice", "compiled", func() model.DocumentJob {
 		return NewInvoiceJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})

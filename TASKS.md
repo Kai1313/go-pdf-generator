@@ -58,3 +58,8 @@
 - [x] App side: route `salesReportByDetail` / `salesReportBySummary` PDF to these templates.
 - [x] Verify in browser against Excel (row count, Grandtotal sums).
 - [x] Decide: `salesReportByDetail` calls summary when `reportType == 'salesdetail'` (see notes in plan).
+
+## Slip Report
+- [x] Add compiled `slip_report` template (13 cols, per-slip page group, running balance, Saldo Awal/Total/Saldo Akhir, optional signature block, empty message) with tests.
+- [x] App side: route `slipReport` PDF (non-Trijaya) to this template.
+- [x] Verify in browser against Excel (row count, Saldo Awal/Akhir, totals).
