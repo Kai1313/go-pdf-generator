@@ -122,3 +122,8 @@
 - [x] Accept `customerTopUp` as a row-array key in the stream parser.
 - [x] App side: route `topUpReport` PDF (summary + detail) to these templates; removes the old HTML blade views. Excel path unchanged.
 - [x] Verify in browser against Excel (row count, totals) with real data; test DB has no top-up rows.
+
+## Deposit Outstanding
+- [x] Add compiled `deposit_outstanding` template (`deposit_outstanding_report.go`: 9 cols, opening top up line, running Sisa Top Up, Deposit from cbd list, GRAND TOTAL, empty message) with tests. Follows the Excel logic; the old blade could not render rows (undefined `$sheet`, broken markup).
+- [x] App side: route `topUpOutstandingReport` PDF to this template; removes the old blade.
+- [x] Verify in browser against Excel with real data (test DB has no cbd/top-up rows).
