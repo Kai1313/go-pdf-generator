@@ -46,8 +46,9 @@ Browser-based PDF sidecars (Chromium / Gotenberg / wkhtmltopdf) excel at complex
 18. `biaya_tahunan` (`stream`, compiled): Report Biaya Tahunan, 15 columns (URAIAN, NO PERK, 12 months, TOTAL) with a Total row. Row = `nm_acc`, `no_acc4`, `jan`..`des` (`okt` = October). Rows come under `"rkp"`. Meta: `year`. Use A4 landscape.
 19. `biaya_bulanan` (`stream`, compiled): Report Biaya Bulanan, 3 columns (URAIAN, NO. PERK, TOTAL). Row = `nm_acc`, `no_acc4`, `Total`; amounts that are not positive show in parentheses. Rows come under `"rkp"`. Meta: `month_name` (text; use this key because the API body already has a numeric `month`), `year`, `company.company_name`. Use A4 landscape.
 20. `budgeting` (`stream`, compiled): Budgeting for one month: PENDAPATAN (`PENJUALAN` total) and six cost lines (RT, GAJI, HPP, SEWA, PENYUSUTAN, MARKETING) with amount, margin vs PENDAPATAN (0% when PENDAPATAN is zero) and normal margin. Rows come under `"profitloss"` (`header1`, `header3`, `nm_acc`, `debet`, `credit`, `initialValue`). Meta: `month`, `year`, and a top-level `assets` array (`depreciation_name`, `cost`, `bulan`, `tahun`) for SEWA.
-21. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
-22. Custom JSON templates (`stream`, JSON): drop `*.json` files into `TEMPLATES_DIR` (`./templates`) — no Go code required.
+21. `general_ledger` (`stream`, compiled): General Ledger, 6 columns (Account ID, Account Name, Initial Balance, Debet, Credit, End Balance) with a Total row; negatives in parentheses. Row = `no_transaction`, `nm_acc`, `InitialBalance`, `debet`, `credit`, under `"generalledger"`. Meta: `month_name`, `year`. Use A4 portrait.
+22. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
+23. Custom JSON templates (`stream`, JSON): drop `*.json` files into `TEMPLATES_DIR` (`./templates`) — no Go code required.
 
 See [docs/ADDING_TEMPLATES.md](docs/ADDING_TEMPLATES.md) to add your own reports, and [docs/CALLING.md](docs/CALLING.md) for client integration examples (cURL, PHP/Laravel zero-`json_decode` passthrough, Node.js).
 

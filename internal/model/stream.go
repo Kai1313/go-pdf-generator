@@ -140,7 +140,7 @@ func ProcessReport(
 				metaInited = true
 			}
 
-		case "data", "model", "balance", "profitloss", "rkp":
+		case "data", "model", "balance", "profitloss", "rkp", "generalledger":
 			if hasTpl && spec.Mode == ModeDocument {
 				var val json.RawMessage
 				if err := dec.Decode(&val); err != nil {

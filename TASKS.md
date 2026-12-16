@@ -96,11 +96,17 @@
 - [x] Add compiled `annual_profit_loss_summary` / `annual_profit_loss_detail` templates (`annual_profit_loss_report.go`: port of `buildAnnualProfitLossReportData`, margin columns, average columns hidden when coa5 is a specific warehouse, empty message) with tests.
 - [x] Add `A1` paper size (needed by the 33-column annual P&L).
 - [x] App side: route `reportAcc` PDF for `neracatahunan` and `labarugitahunan` (summary + detail) to these templates; removes the leftover `return view(...)` debug output.
-- [ ] Verify in browser against Excel (totals, margins), zero-balance flag, coa5 filter, empty data.
+- [x] Verify in browser against Excel (totals, margins), zero-balance flag, coa5 filter, empty data.
 
 ## Accounting Report: Biaya Tahunan / Biaya Bulanan / Budgeting
 - [x] Add compiled `biaya_tahunan` (15 cols, 12 months + total, A4 landscape) and `biaya_bulanan` (3 cols, accounting-style total, month name via `month_name` meta) templates (`biaya_report.go`) with tests.
 - [x] Add compiled `budgeting` template (`budgeting_report.go`: cost buckets vs PENJUALAN, rent assets from the top-level `assets` array, 0% margin when revenue is zero) with tests.
 - [x] Accept `rkp` as a row-array key in the stream parser.
 - [x] App side: route `reportAcc` PDF for `biayatahunan`, `biayabulanan` and `budgeting` to these templates.
-- [ ] Verify in browser against Excel (totals, row counts), empty data.
+- [x] Verify in browser against Excel (totals, row counts), empty data.
+
+## Accounting Report: General Ledger
+- [x] Add compiled `general_ledger` template (`general_ledger_report.go`: 6 cols, End Balance = initial + debet - credit, Total row, empty message; reuses `biayaTable`) with tests.
+- [x] Accept `generalledger` as a row-array key in the stream parser.
+- [x] App side: route `reportAcc` PDF for `generalledger` to this template (replaces Jasper; Excel path unchanged).
+- [x] Verify in browser against Excel (row count, totals), zero-balance flag, empty data.

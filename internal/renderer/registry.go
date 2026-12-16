@@ -98,6 +98,9 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r.RegisterStream("biaya_bulanan", "compiled", func() model.TemplateJob {
 		return NewBiayaBulananJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
+	r.RegisterStream("general_ledger", "compiled", func() model.TemplateJob {
+		return NewGeneralLedgerJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
 	r.RegisterStream("budgeting", "compiled", func() model.TemplateJob {
 		return NewBudgetingJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
