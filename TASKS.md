@@ -110,3 +110,9 @@
 - [x] Accept `generalledger` as a row-array key in the stream parser.
 - [x] App side: route `reportAcc` PDF for `generalledger` to this template (replaces Jasper; Excel path unchanged).
 - [x] Verify in browser against Excel (row count, totals), zero-balance flag, empty data.
+
+## Accounting Report: Profit and Loss Custom Range
+- [x] Add compiled `custom_profit_loss_summary` / `custom_profit_loss_detail` templates (`custom_profit_loss_report.go`: month columns from `start_*`/`end_*`, pivot of one-row-per-month SP output, line-by-line port of the old blade incl. its adjacency headers and margin formulas, LR range total, empty message) with tests.
+- [x] Accept `profitAndLosses` as a row-array key in the stream parser.
+- [x] App side: route `reportProfitandLossCustom` PDF (summary + detail) to these templates; removes the old HTML blade views. Excel path unchanged.
+- [x] Verify in browser against Excel (totals, margins), zero-value flag, ranges across years, empty data.
