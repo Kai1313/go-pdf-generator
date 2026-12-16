@@ -99,6 +99,10 @@ It serves as a starter engine supporting three template paths:
     { "name": "initial_balance_summary_horizontal", "mode": "stream", "source": "compiled" },
     { "name": "initial_balance_detail_vertical", "mode": "stream", "source": "compiled" },
     { "name": "initial_balance_detail_horizontal", "mode": "stream", "source": "compiled" },
+    { "name": "annual_balance_summary", "mode": "stream", "source": "compiled" },
+    { "name": "annual_balance_detail", "mode": "stream", "source": "compiled" },
+    { "name": "annual_profit_loss_summary", "mode": "stream", "source": "compiled" },
+    { "name": "annual_profit_loss_detail", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
@@ -162,7 +166,7 @@ It serves as a starter engine supporting three template paths:
   * Body: Raw PDF binary stream.
 
 * **Error Responses (`application/json`):**
-  * `400 Bad Request` — Unsupported `Content-Type`/`Content-Encoding`, malformed JSON, missing/unknown `template`, invalid `paper`/`logo`, or missing required template fields.
+  * `400 Bad Request` — Unsupported `Content-Type`/`Content-Encoding`, malformed JSON, missing/unknown `template`, invalid `paper` (allowed: `A4`, `A3`, `A1`) / `logo`, or missing required template fields.
   * `401 Unauthorized` — Missing or invalid `X-API-Key`.
   * `413 Payload Too Large` — Exceeds `MAX_BODY_MB` (compressed or decompressed).
   * `503 Service Unavailable` — Concurrency limit reached (`MAX_CONCURRENT_JOBS`).

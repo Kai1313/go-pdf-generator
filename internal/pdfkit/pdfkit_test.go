@@ -25,6 +25,14 @@ func TestFormattingAndNormalization(t *testing.T) {
 	if p, err := NormalizePaper("a3"); err != nil || p != "A3" {
 		t.Fatalf("unexpected paper: %q %v", p, err)
 	}
+	if p, err := NormalizePaper("a1"); err != nil || p != "A1" {
+		t.Fatalf("unexpected paper: %q %v", p, err)
+	}
+	if pdf, _, err := NewPDF("L", "A1", 10, 10, 10, 10, FontConfig{}); err != nil {
+		t.Fatal(err)
+	} else if w, h := pdf.GetPageSize(); w != 841 || h != 594 {
+		t.Fatalf("A1 landscape = %vx%v", w, h)
+	}
 	if _, err := NormalizePaper("LETTER"); err == nil {
 		t.Fatal("expected error for invalid paper")
 	}

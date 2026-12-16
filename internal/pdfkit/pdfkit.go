@@ -22,7 +22,13 @@ func NewPDF(orientation, paper string, marginL, marginT, marginR, marginB float6
 	if strings.TrimSpace(font.Family) == "" {
 		font.Family = "Helvetica"
 	}
-	pdf := fpdf.New(orientation, "mm", paper, "")
+	var pdf *fpdf.Fpdf
+	if paper == "A1" {
+		// fpdf has no built-in A1.
+		pdf = fpdf.NewCustom(&fpdf.InitType{OrientationStr: orientation, UnitStr: "mm", Size: fpdf.SizeType{Wd: 594, Ht: 841}})
+	} else {
+		pdf = fpdf.New(orientation, "mm", paper, "")
+	}
 	pdf.SetMargins(marginL, marginT, marginR)
 	pdf.SetAutoPageBreak(false, marginB)
 	pdf.AliasNbPages("{nb}")
@@ -146,15 +152,17 @@ func DecodeLogo(raw string) ([]byte, string, error) {
 	}
 }
 
-// NormalizePaper validates and normalizes paper size ("A4" or "A3").
+// NormalizePaper validates and normalizes paper size ("A4", "A3" or "A1").
 func NormalizePaper(paper string) (string, error) {
 	switch strings.ToUpper(strings.TrimSpace(paper)) {
 	case "", "A4":
 		return "A4", nil
 	case "A3":
 		return "A3", nil
+	case "A1":
+		return "A1", nil
 	default:
-		return "", fmt.Errorf("unsupported paper size %q (allowed: A4, A3)", paper)
+		return "", fmt.Errorf("unsupported paper size %q (allowed: A4, A3, A1)", paper)
 	}
 }
 

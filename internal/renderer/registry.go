@@ -80,6 +80,18 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r.RegisterStream("profit_loss_detail", "compiled", func() model.TemplateJob {
 		return NewProfitLossDetailJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
+	r.RegisterStream("annual_balance_summary", "compiled", func() model.TemplateJob {
+		return NewAnnualBalanceSummaryJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("annual_balance_detail", "compiled", func() model.TemplateJob {
+		return NewAnnualBalanceDetailJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("annual_profit_loss_summary", "compiled", func() model.TemplateJob {
+		return NewAnnualProfitLossSummaryJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("annual_profit_loss_detail", "compiled", func() model.TemplateJob {
+		return NewAnnualProfitLossDetailJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
 	for name, ctor := range map[string]func(pdfkit.FontConfig) *BalanceReportJob{
 		"balance_summary_vertical":           NewBalanceSummaryVerticalJob,
 		"balance_summary_horizontal":         NewBalanceSummaryHorizontalJob,

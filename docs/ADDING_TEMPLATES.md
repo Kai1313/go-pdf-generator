@@ -29,7 +29,7 @@ Drop a `*.json` file into `TEMPLATES_DIR` (default `./templates`) and restart th
 Supported fields:
 - `name` (required, unique): template identifier for `"template"` or `/api/v1/reports/{template}`
 - `title`: default report title (overridable via `report_title` in request)
-- `paper`: `"A4"` (default) or `"A3"`
+- `paper`: `"A4"` (default), `"A3"` or `"A1"`
 - `orientation`: `"landscape"` (default) or `"portrait"`
 - `group_by`: optional row key for single-level section headings and subtotals
 - `grand_total`: `true` / `false`

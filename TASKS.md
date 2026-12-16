@@ -90,3 +90,10 @@
 - [x] Add compiled templates `balance_{summary,detail}_{vertical,horizontal}` and `initial_balance_{summary,detail}_{vertical,horizontal}` (`balance_report.go`: AKTIVA | PASIVA columns or single column, header totals, boxed grand totals, empty message) with tests.
 - [x] App side: route `reportAcc` PDF for `initialbalance` and `balance` (summary + detail) by `format_neraca`.
 - [x] Verify in browser against Excel (totals), zero-balance flag, empty data. Horizontal detail and initial balance layouts only checked with synthetic data in tests, because the test DB returns vertical for them.
+
+## Accounting Report: Annual Balance / Annual Profit and Loss
+- [x] Add compiled `annual_balance_summary` / `annual_balance_detail` templates (`annual_balance_report.go`: 12 month columns, header1/header3 grid, urut 12 = January) with tests.
+- [x] Add compiled `annual_profit_loss_summary` / `annual_profit_loss_detail` templates (`annual_profit_loss_report.go`: port of `buildAnnualProfitLossReportData`, margin columns, average columns hidden when coa5 is a specific warehouse, empty message) with tests.
+- [x] Add `A1` paper size (needed by the 33-column annual P&L).
+- [x] App side: route `reportAcc` PDF for `neracatahunan` and `labarugitahunan` (summary + detail) to these templates; removes the leftover `return view(...)` debug output.
+- [ ] Verify in browser against Excel (totals, margins), zero-balance flag, coa5 filter, empty data.
