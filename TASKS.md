@@ -85,3 +85,8 @@
 - [x] Accept `profitloss` as a row-array key in the stream parser.
 - [x] App side: route `reportAcc` PDF for `profitandloss` (summary + detail) to these templates.
 - [x] Verify in browser against old blade and Excel (totals, margins), coa5 filter, zero-balance flag, yearlyflag, empty data.
+
+## Accounting Report: Balance / Initial Balance
+- [x] Add compiled templates `balance_{summary,detail}_{vertical,horizontal}` and `initial_balance_{summary,detail}_{vertical,horizontal}` (`balance_report.go`: AKTIVA | PASIVA columns or single column, header totals, boxed grand totals, empty message) with tests.
+- [x] App side: route `reportAcc` PDF for `initialbalance` and `balance` (summary + detail) by `format_neraca`.
+- [x] Verify in browser against Excel (totals), zero-balance flag, empty data. Horizontal detail and initial balance layouts only checked with synthetic data in tests, because the test DB returns vertical for them.

@@ -91,6 +91,14 @@ It serves as a starter engine supporting three template paths:
     { "name": "trial_profit_loss_detail", "mode": "stream", "source": "compiled" },
     { "name": "profit_loss_summary", "mode": "stream", "source": "compiled" },
     { "name": "profit_loss_detail", "mode": "stream", "source": "compiled" },
+    { "name": "balance_summary_vertical", "mode": "stream", "source": "compiled" },
+    { "name": "balance_summary_horizontal", "mode": "stream", "source": "compiled" },
+    { "name": "balance_detail_vertical", "mode": "stream", "source": "compiled" },
+    { "name": "balance_detail_horizontal", "mode": "stream", "source": "compiled" },
+    { "name": "initial_balance_summary_vertical", "mode": "stream", "source": "compiled" },
+    { "name": "initial_balance_summary_horizontal", "mode": "stream", "source": "compiled" },
+    { "name": "initial_balance_detail_vertical", "mode": "stream", "source": "compiled" },
+    { "name": "initial_balance_detail_horizontal", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
