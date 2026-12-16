@@ -63,3 +63,8 @@
 - [x] Add compiled `slip_report` template (13 cols, per-slip page group, running balance, Saldo Awal/Total/Saldo Akhir, optional signature block, empty message) with tests.
 - [x] App side: route `slipReport` PDF (non-Trijaya) to this template.
 - [x] Verify in browser against Excel (row count, Saldo Awal/Akhir, totals).
+
+## Slip Cash Report
+- [x] Add compiled `slip_cash_report` template (9 cols, per-date table, running balance, day subtotal, Saldo Awal/Mutasi/Saldo Akhir/Kontrol, empty message) with tests.
+- [x] App side: route `slipCashReport` PDF to this template.
+- [x] Verify in browser against Excel (row count, Saldo Awal/Akhir, totals).
