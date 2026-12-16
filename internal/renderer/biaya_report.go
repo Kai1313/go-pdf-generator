@@ -32,7 +32,9 @@ type biayaTable struct {
 	widths []float64
 	// Columns from textCols on are numbers: right-aligned and shrunk to fit instead of wrapped.
 	textCols int
-	header   []string
+	// numCols overrides textCols when numbers and text columns are mixed.
+	numCols []bool
+	header  []string
 	started  bool
 	title    []string
 }
@@ -51,6 +53,28 @@ func (t *biayaTable) setup(meta model.ReportMeta, font pdfkit.FontConfig, ratios
 	t.pdf, t.tr, t.font = pdf, tr, font
 	t.textCols, t.header, t.title = textCols, header, title
 	return pdf.Error()
+}
+
+func (t *biayaTable) isNumeric(i int) bool {
+	if t.numCols != nil {
+		return t.numCols[i]
+	}
+	return i >= t.textCols
+}
+
+// drawSpanRow draws a row whose first `span` columns are merged into one cell. Used for "Total" rows.
+func (t *biayaTable) drawSpanRow(span, textCols int, cells []string, style string) {
+	merged := []float64{0}
+	for _, w := range t.widths[:span] {
+		merged[0] += w
+	}
+	merged = append(merged, t.widths[span:]...)
+	// A page break inside drawRow would redraw the header with the merged widths.
+	t.ensureRoom(2*biayaLineH + 2)
+	w, tc, nc := t.widths, t.textCols, t.numCols
+	t.widths, t.textCols, t.numCols = merged, textCols, nil
+	t.drawRow(cells, style, false)
+	t.widths, t.textCols, t.numCols = w, tc, nc
 }
 
 func (t *biayaTable) tableW() float64 {
@@ -90,7 +114,7 @@ func (t *biayaTable) drawRow(cells []string, style string, header bool) {
 	lines := make([][]string, len(cells))
 	maxLines := 1
 	for i, c := range cells {
-		if i < t.textCols || header {
+		if !t.isNumeric(i) || header {
 			lines[i] = pdfkit.SplitWrapped(t.pdf, t.tr, isUTF8, c, t.widths[i]-2)
 		} else {
 			lines[i] = []string{c}
@@ -111,7 +135,7 @@ func (t *biayaTable) drawRow(cells []string, style string, header bool) {
 		align := "L"
 		if header {
 			align = "C"
-		} else if i >= t.textCols {
+		} else if t.isNumeric(i) {
 			align = "R"
 			// Numbers cannot wrap, so shrink the font until the value fits.
 			size := biayaFontPt

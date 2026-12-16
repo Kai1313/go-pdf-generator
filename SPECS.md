@@ -112,6 +112,10 @@ It serves as a starter engine supporting three template paths:
     { "name": "customer_top_up_summary", "mode": "stream", "source": "compiled" },
     { "name": "customer_top_up_detail", "mode": "stream", "source": "compiled" },
     { "name": "deposit_outstanding", "mode": "stream", "source": "compiled" },
+    { "name": "dp_outstanding", "mode": "stream", "source": "compiled" },
+    { "name": "cndn", "mode": "stream", "source": "compiled" },
+    { "name": "tax_number", "mode": "stream", "source": "compiled" },
+    { "name": "shipment_outstanding", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }

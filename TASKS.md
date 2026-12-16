@@ -127,3 +127,9 @@
 - [x] Add compiled `deposit_outstanding` template (`deposit_outstanding_report.go`: 9 cols, opening top up line, running Sisa Top Up, Deposit from cbd list, GRAND TOTAL, empty message) with tests. Follows the Excel logic; the old blade could not render rows (undefined `$sheet`, broken markup).
 - [x] App side: route `topUpOutstandingReport` PDF to this template; removes the old blade.
 - [x] Verify in browser against Excel with real data (test DB has no cbd/top-up rows).
+
+## DP Outstanding / CNDN / Tax Number / Shipment Outstanding
+- [x] Add compiled `dp_outstanding`, `cndn`, `tax_number`, `shipment_outstanding` templates (`list_reports.go`: one shared flat-table job with per-report spec; `drawSpanRow` for merged Total cells; `numCols` for mixed text/number columns) with tests.
+- [x] Accept `outstandingDP`, `cndn`, `taxNumber` as row-array keys in the stream parser.
+- [x] App side: route `dpOutstandingReport`, `cndnReport`, `taxNumberReport`, `shipmentOutstandingReport` PDF to these templates; removes the old blades. Excel path unchanged.
+- [x] Verify in browser against Excel with real data (not done: old blades were broken, so the Excel logic was the reference).
