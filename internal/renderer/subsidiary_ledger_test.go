@@ -44,8 +44,8 @@ func TestRegistryOpenAndListWithJSONTemplates(t *testing.T) {
 		t.Fatalf("expected ErrInvalidPayload for unknown template, got %v", err)
 	}
 	list := reg.List()
-	if len(list) != 13 {
-		t.Fatalf("expected 13 templates listed, got %+v", list)
+	if len(list) != 17 {
+		t.Fatalf("expected 17 templates listed, got %+v", list)
 	}
 }
 

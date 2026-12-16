@@ -73,3 +73,9 @@
 - [x] Add compiled `slip_bank_report` template (9 cols, per-date table, running balance, day subtotal, Saldo Awal/Mutasi/Saldo Akhir/Kontrol, empty message) with tests.
 - [x] App side: route `slipBankReport` PDF to this template.
 - [x] Verify in browser against Excel (row count, Saldo Awal/Akhir, totals).
+
+## Accounting Report: Trial Balance / Trial Profit and Loss
+- [x] Add compiled `trial_balance_summary`, `trial_balance_detail`, `trial_profit_loss_summary`, `trial_profit_loss_detail` templates (shared `trial_report.go`: 3 compared months, header1/2/3 tree with totals, Total Profit for P&L, empty message) with tests.
+- [x] Accept `balance` as a row-array key (alias of `data`/`model`) in the stream parser.
+- [x] App side: route `reportAcc` PDF for `trialbalanceneraca` and `trialbalancelabarugi` (summary + detail) to these templates.
+- [x] Verify in browser against Excel (row count, totals), zero-balance flag, empty data.

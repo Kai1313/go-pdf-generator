@@ -50,7 +50,7 @@ It serves as a starter engine supporting three template paths:
 | `MAX_CONCURRENT_JOBS` | `3` | Max concurrent PDF render jobs (`503` when full) |
 | `MAX_BODY_MB` | `50` | Max compressed and decompressed request body size in MiB (`413` on overflow) |
 | `LOG_LEVEL` | `info` | `slog` level (`debug`, `info`, `warn`, `error`) |
-| `TMP_DIR` | `""` | Optional temp directory for out-of-order JSON `"data"`/`"model"` spooling (defaults to OS temp dir) |
+| `TMP_DIR` | `""` | Optional temp directory for out-of-order JSON `"data"`/`"model"`/`"balance"` spooling (defaults to OS temp dir) |
 | `TEMPLATES_DIR` | `"./templates"` | Directory of declarative `*.json` table templates loaded and validated at startup |
 
 ---
@@ -85,6 +85,10 @@ It serves as a starter engine supporting three template paths:
     { "name": "slip_report", "mode": "stream", "source": "compiled" },
     { "name": "slip_cash_report", "mode": "stream", "source": "compiled" },
     { "name": "slip_bank_report", "mode": "stream", "source": "compiled" },
+    { "name": "trial_balance_summary", "mode": "stream", "source": "compiled" },
+    { "name": "trial_balance_detail", "mode": "stream", "source": "compiled" },
+    { "name": "trial_profit_loss_summary", "mode": "stream", "source": "compiled" },
+    { "name": "trial_profit_loss_detail", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
@@ -98,7 +102,7 @@ It serves as a starter engine supporting three template paths:
   * `Content-Encoding`: `gzip` (Recommended for payloads > 1 MB)
 
 * **Stream Mode Request Envelope (`subsidiary_ledger_mu` & JSON table templates):**
-  Metadata fields may be nested under `"meta"` or sent flat at the top level alongside `"template"` and `"data"` (or `"model"`).
+  Metadata fields may be nested under `"meta"` or sent flat at the top level alongside `"template"` and `"data"` (or `"model"` / `"balance"`).
 ```json
 {
   "template": "subsidiary_ledger_mu",
@@ -159,7 +163,7 @@ It serves as a starter engine supporting three template paths:
 ## 6. Non-Functional Requirements & Guardrails
 * **Performance:** Render a 50,000-row `subsidiary_ledger_mu` in under **15 seconds**.
 * **Memory Safety:**
-  * Stream-parse `data`/`model` row-by-row using `json.NewDecoder`; when rows precede `template` or metadata, spool individual rows to a temporary file in `TMP_DIR` to maintain O(1) JSON memory.
+  * Stream-parse `data`/`model`/`balance` row-by-row using `json.NewDecoder`; when rows precede `template` or metadata, spool individual rows to a temporary file in `TMP_DIR` to maintain O(1) JSON memory.
   * Cap concurrent PDF generations via a buffered channel semaphore (`MAX_CONCURRENT_JOBS`).
 * **Fault Isolation:** Panic recovery middleware catches rendering panics, logs stack traces via `slog`, and returns `500` JSON without dropping connections.
 * **Timeouts:**
