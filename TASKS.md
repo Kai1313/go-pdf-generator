@@ -68,3 +68,8 @@
 - [x] Add compiled `slip_cash_report` template (9 cols, per-date table, running balance, day subtotal, Saldo Awal/Mutasi/Saldo Akhir/Kontrol, empty message) with tests.
 - [x] App side: route `slipCashReport` PDF to this template.
 - [x] Verify in browser against Excel (row count, Saldo Awal/Akhir, totals).
+
+## Slip Bank Report
+- [x] Add compiled `slip_bank_report` template (9 cols, per-date table, running balance, day subtotal, Saldo Awal/Mutasi/Saldo Akhir/Kontrol, empty message) with tests.
+- [x] App side: route `slipBankReport` PDF to this template.
+- [x] Verify in browser against Excel (row count, Saldo Awal/Akhir, totals).

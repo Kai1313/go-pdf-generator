@@ -36,7 +36,8 @@ Browser-based PDF sidecars (Chromium / Gotenberg / wkhtmltopdf) excel at complex
 8. `sales_report_summary` (`stream`, compiled): Sales Report By Summary, one row per invoice (18 cols). Same row keys as detail without the product/line columns. Meta: `sDate`, `date`. Totals for Discount Global, Downpayment, Grandtotal, VAT, Grandtotal(VAT).
 9. `slip_report` (`stream`, compiled): Laporan Bank Kas Harian, one page group per `slip_id` (13 cols, running balance from the slip's first `balance`, Saldo Awal / Total / Saldo Akhir). Debet column shows `currency_credit` and Kredit shows `currency_debet` (same as the old blade). Meta: `sDate`, `date`, optional `default_print: "true"` with `nama[4]`, `jabatan[4]` for the signature block.
 10. `slip_cash_report` (`stream`, compiled): Laporan Kas Harian, one table per `journal_date` (9 cols, running balance from first row `balance`, day subtotal, Saldo Awal / Mutasi / Saldo Akhir / Kontrol). Debet column shows `credit` and Kredit shows `debet`. Rows with `journal_date` 0 are skipped. Meta: `sDate`, `date`, `slip` (name).
-11. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
+11. `slip_bank_report` (`stream`, compiled): Laporan Bank Harian. Same layout, row keys and meta as `slip_cash_report`; own template.
+12. `invoice` (`document`, compiled): structured multi-section invoice starter (`company`, `customer`, `items[]`, `tax_rate`).
 4. Custom JSON templates (`stream`, JSON): drop `*.json` files into `TEMPLATES_DIR` (`./templates`) — no Go code required.
 
 See [docs/ADDING_TEMPLATES.md](docs/ADDING_TEMPLATES.md) to add your own reports, and [docs/CALLING.md](docs/CALLING.md) for client integration examples (cURL, PHP/Laravel zero-`json_decode` passthrough, Node.js).
