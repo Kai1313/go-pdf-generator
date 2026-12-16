@@ -128,6 +128,18 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r.RegisterStream("shipment_outstanding", "compiled", func() model.TemplateJob {
 		return NewShipmentOutstandingJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
+	r.RegisterStream("payment_pembayaran", "compiled", func() model.TemplateJob {
+		return NewPaymentJob(pdfkit.FontConfig{Family: "Helvetica"}, paymentSpecs["payment_pembayaran"])
+	})
+	r.RegisterStream("payment_penjualan", "compiled", func() model.TemplateJob {
+		return NewPaymentJob(pdfkit.FontConfig{Family: "Helvetica"}, paymentSpecs["payment_penjualan"])
+	})
+	r.RegisterStream("payment_retur_penjualan", "compiled", func() model.TemplateJob {
+		return NewPaymentJob(pdfkit.FontConfig{Family: "Helvetica"}, paymentSpecs["payment_retur_penjualan"])
+	})
+	r.RegisterStream("payment_uang_muka_dc", "compiled", func() model.TemplateJob {
+		return NewPaymentJob(pdfkit.FontConfig{Family: "Helvetica"}, paymentSpecs["payment_uang_muka_dc"])
+	})
 	r.RegisterStream("budgeting", "compiled", func() model.TemplateJob {
 		return NewBudgetingJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
@@ -141,7 +153,6 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 		"initial_balance_detail_vertical":    NewInitialBalanceDetailVerticalJob,
 		"initial_balance_detail_horizontal":  NewInitialBalanceDetailHorizontalJob,
 	} {
-		ctor := ctor
 		r.RegisterStream(name, "compiled", func() model.TemplateJob {
 			return ctor(pdfkit.FontConfig{Family: "Helvetica"})
 		})

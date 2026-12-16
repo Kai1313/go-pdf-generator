@@ -133,3 +133,8 @@
 - [x] Accept `outstandingDP`, `cndn`, `taxNumber` as row-array keys in the stream parser.
 - [x] App side: route `dpOutstandingReport`, `cndnReport`, `taxNumberReport`, `shipmentOutstandingReport` PDF to these templates; removes the old blades. Excel path unchanged.
 - [x] Verify in browser against Excel with real data (not done: old blades were broken, so the Excel logic was the reference).
+
+## Payment Report
+- [x] Add compiled `payment_pembayaran`, `payment_penjualan`, `payment_retur_penjualan`, `payment_uang_muka_dc` templates (`payment_report.go`: one job with a per-variant spec, columns as the Excel, no No column, empty message is header only) with tests.
+- [x] App side: `paymentReport` PDF (`filetype=pdf`) filters journaled rows in PHP like the Excel, then sends `data` to these templates. Excel path unchanged. The old code had no PDF path, so the Excel export was the reference.
+- [x] Verify in browser against Excel with real data (not done).

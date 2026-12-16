@@ -116,6 +116,10 @@ It serves as a starter engine supporting three template paths:
     { "name": "cndn", "mode": "stream", "source": "compiled" },
     { "name": "tax_number", "mode": "stream", "source": "compiled" },
     { "name": "shipment_outstanding", "mode": "stream", "source": "compiled" },
+    { "name": "payment_pembayaran", "mode": "stream", "source": "compiled" },
+    { "name": "payment_penjualan", "mode": "stream", "source": "compiled" },
+    { "name": "payment_retur_penjualan", "mode": "stream", "source": "compiled" },
+    { "name": "payment_uang_muka_dc", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
