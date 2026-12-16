@@ -74,7 +74,13 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r.RegisterStream("trial_profit_loss_detail", "compiled", func() model.TemplateJob {
 		return NewTrialProfitLossDetailJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
-	r.RegisterDocument("invoice", "compiled", func() model.DocumentJob {
+	r.RegisterStream("profit_loss_summary", "compiled", func() model.TemplateJob {
+		return NewProfitLossSummaryJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("profit_loss_detail", "compiled", func() model.TemplateJob {
+		return NewProfitLossDetailJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterDocument("invoice","compiled", func() model.DocumentJob {
 		return NewInvoiceJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
 	if templatesDir != "" {

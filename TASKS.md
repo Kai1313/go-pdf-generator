@@ -79,3 +79,9 @@
 - [x] Accept `balance` as a row-array key (alias of `data`/`model`) in the stream parser.
 - [x] App side: route `reportAcc` PDF for `trialbalanceneraca` and `trialbalancelabarugi` (summary + detail) to these templates.
 - [x] Verify in browser against Excel (row count, totals), zero-balance flag, empty data.
+
+## Accounting Report: Profit and Loss
+- [x] Add compiled `profit_loss_summary` and `profit_loss_detail` templates (`profit_loss_report.go`: margin vs PENJUALAN, header1/2/3 totals, TOTAL PROFIT hidden when coa5 is a specific warehouse, empty message) with tests.
+- [x] Accept `profitloss` as a row-array key in the stream parser.
+- [x] App side: route `reportAcc` PDF for `profitandloss` (summary + detail) to these templates.
+- [x] Verify in browser against old blade and Excel (totals, margins), coa5 filter, zero-balance flag, yearlyflag, empty data.

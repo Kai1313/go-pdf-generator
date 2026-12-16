@@ -89,6 +89,8 @@ It serves as a starter engine supporting three template paths:
     { "name": "trial_balance_detail", "mode": "stream", "source": "compiled" },
     { "name": "trial_profit_loss_summary", "mode": "stream", "source": "compiled" },
     { "name": "trial_profit_loss_detail", "mode": "stream", "source": "compiled" },
+    { "name": "profit_loss_summary", "mode": "stream", "source": "compiled" },
+    { "name": "profit_loss_detail", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
@@ -102,7 +104,7 @@ It serves as a starter engine supporting three template paths:
   * `Content-Encoding`: `gzip` (Recommended for payloads > 1 MB)
 
 * **Stream Mode Request Envelope (`subsidiary_ledger_mu` & JSON table templates):**
-  Metadata fields may be nested under `"meta"` or sent flat at the top level alongside `"template"` and `"data"` (or `"model"` / `"balance"`).
+  Metadata fields may be nested under `"meta"` or sent flat at the top level alongside `"template"` and `"data"` (or `"model"` / `"balance"` / `"profitloss"`).
 ```json
 {
   "template": "subsidiary_ledger_mu",
