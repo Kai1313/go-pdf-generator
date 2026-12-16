@@ -116,3 +116,9 @@
 - [x] Accept `profitAndLosses` as a row-array key in the stream parser.
 - [x] App side: route `reportProfitandLossCustom` PDF (summary + detail) to these templates; removes the old HTML blade views. Excel path unchanged.
 - [x] Verify in browser against Excel (totals, margins), zero-value flag, ranges across years, empty data.
+
+## Customer Top Up
+- [x] Add compiled `customer_top_up_summary` / `customer_top_up_detail` templates (`customer_topup_report.go`: summary Grand Total; detail grouped by type and customer with Total / Summary Total, `cbd` rows not summed like Excel, empty message, left-aligned title and Periode layout like the old blade) with tests.
+- [x] Accept `customerTopUp` as a row-array key in the stream parser.
+- [x] App side: route `topUpReport` PDF (summary + detail) to these templates; removes the old HTML blade views. Excel path unchanged.
+- [x] Verify in browser against Excel (row count, totals) with real data; test DB has no top-up rows.
