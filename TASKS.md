@@ -97,3 +97,10 @@
 - [x] Add `A1` paper size (needed by the 33-column annual P&L).
 - [x] App side: route `reportAcc` PDF for `neracatahunan` and `labarugitahunan` (summary + detail) to these templates; removes the leftover `return view(...)` debug output.
 - [ ] Verify in browser against Excel (totals, margins), zero-balance flag, coa5 filter, empty data.
+
+## Accounting Report: Biaya Tahunan / Biaya Bulanan / Budgeting
+- [x] Add compiled `biaya_tahunan` (15 cols, 12 months + total, A4 landscape) and `biaya_bulanan` (3 cols, accounting-style total, month name via `month_name` meta) templates (`biaya_report.go`) with tests.
+- [x] Add compiled `budgeting` template (`budgeting_report.go`: cost buckets vs PENJUALAN, rent assets from the top-level `assets` array, 0% margin when revenue is zero) with tests.
+- [x] Accept `rkp` as a row-array key in the stream parser.
+- [x] App side: route `reportAcc` PDF for `biayatahunan`, `biayabulanan` and `budgeting` to these templates.
+- [ ] Verify in browser against Excel (totals, row counts), empty data.

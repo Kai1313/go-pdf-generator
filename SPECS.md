@@ -103,6 +103,9 @@ It serves as a starter engine supporting three template paths:
     { "name": "annual_balance_detail", "mode": "stream", "source": "compiled" },
     { "name": "annual_profit_loss_summary", "mode": "stream", "source": "compiled" },
     { "name": "annual_profit_loss_detail", "mode": "stream", "source": "compiled" },
+    { "name": "biaya_tahunan", "mode": "stream", "source": "compiled" },
+    { "name": "biaya_bulanan", "mode": "stream", "source": "compiled" },
+    { "name": "budgeting", "mode": "stream", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }
