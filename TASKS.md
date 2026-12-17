@@ -132,9 +132,34 @@
 - [x] Add compiled `dp_outstanding`, `cndn`, `tax_number`, `shipment_outstanding` templates (`list_reports.go`: one shared flat-table job with per-report spec; `drawSpanRow` for merged Total cells; `numCols` for mixed text/number columns) with tests.
 - [x] Accept `outstandingDP`, `cndn`, `taxNumber` as row-array keys in the stream parser.
 - [x] App side: route `dpOutstandingReport`, `cndnReport`, `taxNumberReport`, `shipmentOutstandingReport` PDF to these templates; removes the old blades. Excel path unchanged.
-- [x] Verify in browser against Excel with real data (not done: old blades were broken, so the Excel logic was the reference).
+- [x] Verify in browser against Excel with real data.
 
 ## Payment Report
 - [x] Add compiled `payment_pembayaran`, `payment_penjualan`, `payment_retur_penjualan`, `payment_uang_muka_dc` templates (`payment_report.go`: one job with a per-variant spec, columns as the Excel, no No column, empty message is header only) with tests.
 - [x] App side: `paymentReport` PDF (`filetype=pdf`) filters journaled rows in PHP like the Excel, then sends `data` to these templates. Excel path unchanged. The old code had no PDF path, so the Excel export was the reference.
-- [x] Verify in browser against Excel with real data (not done).
+- [x] Verify in browser against Excel with real data.
+
+## Analyzer Report: Annual COGS
+- [x] Add compiled `annual_cogs` template (`annual_cogs_report.go`: 12 month % columns, TOTAL row summed in Go, header only plus TOTAL when empty) with tests.
+- [x] App side: route `reportAnalyzer` PDF for `annualcogs` to this template. The old path returned an HTML view; the Excel path is unchanged.
+- [x] Verify in browser against the old view.
+
+## Analyzer Report: Annual BS
+- [x] Add compiled `annual_bs` template (`annual_bs_report.go`, own job: title `BS ANALYSIS REPORT`, first column `OUTLET NAME`, 12 month % columns, TOTAL row summed in Go) with test.
+- [x] App side: route `reportAnalyzer` PDF for `annualbs` to this template. The old path returned an HTML view; the Excel path is unchanged.
+- [x] Verify in browser against the old view.
+
+## Analyzer Report: Annual BS Retur
+- [x] Add compiled `annual_bs_retur` template (own job `annual_bs_retur_report.go`, title `BS RETUR ANALYSIS REPORT`, file `annual-bs-retur.pdf`) with test.
+- [x] App side: route `reportAnalyzer` PDF for `annualbsretur` to this template. The old path returned an HTML view; the Excel path is unchanged.
+- [x] Verify in browser against the old view.
+
+## Analyzer Report: Material and Packaging Analysis
+- [x] Add compiled `material_packaging` document template (`material_packaging_report.go`: payload `data` is an object with `details[]` and `cogs`, so it is a `document` job; 8-column table, `TOTAL` summed in Go, COGS table, blade label quirks kept) with tests.
+- [x] App side: route `reportAnalyzer` PDF for `materialPackaging` to this template. The old path returned an HTML view; the Excel path is unchanged.
+- [x] Verify in browser against the old view.
+
+## Analyzer Report: Laporan Analisa Omzet
+- [x] Add compiled `omzet` template (`omzet_report.go`: own job, `NO` + `NAMA OUTLET` + 12 months and `TOTAL` with `TERHADAP <year-1>` / `TERHADAP TARGET` columns, `x.xx%` with negatives in parentheses, `TOTAL CV COKRO BERSATU` row bold and not numbered, header only when empty) with tests.
+- [x] App side: route `reportAnalyzer` PDF for `omzet` to this template. The old path used the `omzet` blade (kept, with `formatOmzetPct`); the Excel path is unchanged.
+- [x] Verify in browser against the old view.

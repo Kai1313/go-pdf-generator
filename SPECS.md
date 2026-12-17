@@ -120,6 +120,11 @@ It serves as a starter engine supporting three template paths:
     { "name": "payment_penjualan", "mode": "stream", "source": "compiled" },
     { "name": "payment_retur_penjualan", "mode": "stream", "source": "compiled" },
     { "name": "payment_uang_muka_dc", "mode": "stream", "source": "compiled" },
+    { "name": "annual_cogs", "mode": "stream", "source": "compiled" },
+    { "name": "annual_bs", "mode": "stream", "source": "compiled" },
+    { "name": "annual_bs_retur", "mode": "stream", "source": "compiled" },
+    { "name": "omzet", "mode": "stream", "source": "compiled" },
+    { "name": "material_packaging", "mode": "document", "source": "compiled" },
     { "name": "invoice", "mode": "document", "source": "compiled" }
   ]
 }

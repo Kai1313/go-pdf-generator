@@ -140,6 +140,21 @@ func NewDefaultRegistry(templatesDir string) (*Registry, error) {
 	r.RegisterStream("payment_uang_muka_dc", "compiled", func() model.TemplateJob {
 		return NewPaymentJob(pdfkit.FontConfig{Family: "Helvetica"}, paymentSpecs["payment_uang_muka_dc"])
 	})
+	r.RegisterStream("annual_cogs", "compiled", func() model.TemplateJob {
+		return NewAnnualCogsJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("annual_bs", "compiled", func() model.TemplateJob {
+		return NewAnnualBSJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("annual_bs_retur", "compiled", func() model.TemplateJob {
+		return NewAnnualBSReturJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterStream("omzet", "compiled", func() model.TemplateJob {
+		return NewOmzetJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
+	r.RegisterDocument("material_packaging", "compiled", func() model.DocumentJob {
+		return NewMaterialPackagingJob(pdfkit.FontConfig{Family: "Helvetica"})
+	})
 	r.RegisterStream("budgeting", "compiled", func() model.TemplateJob {
 		return NewBudgetingJob(pdfkit.FontConfig{Family: "Helvetica"})
 	})
